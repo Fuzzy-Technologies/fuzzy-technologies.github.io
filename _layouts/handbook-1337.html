@@ -1,0 +1,41 @@
+---
+layout: default
+---
+{% case page.lang %}
+  {% when "ru" %}
+    {% assign company = "/ru/" %}
+    {% assign product = "/1337/ru/" %}
+    {% assign locale = "ru" %}
+    {% assign handbook = "Руководство по эксплуатации" %}
+  {% when "zh-CN" %}
+    {% assign company = "/zh-cn/" %}
+    {% assign product = "/1337/zh-cn/" %}
+    {% assign locale = "zh-cn" %}
+    {% assign handbook = "使用手册" %}
+  {% else %}
+    {% assign company = "/" %}
+    {% assign product = "/1337/" %}
+    {% assign locale = "en" %}
+    {% assign handbook = "Operator handbook" %}
+{% endcase %}
+<header class="site-header">
+  <p class="site-title"><a href="{{ product }}">1337 Security Workbench</a></p>
+  <div class="site-actions">
+    {% if page.alternate_ru %}
+      <nav class="language-switch" aria-label="English · Русский · 简体中文">
+        {% if page.lang == "en" %}<span class="active" aria-current="page">EN</span>{% else %}<a href="{{ page.alternate_en }}" lang="en">EN</a>{% endif %}
+        {% if page.lang == "ru" %}<span class="active" aria-current="page">RU</span>{% else %}<a href="{{ page.alternate_ru }}" lang="ru">RU</a>{% endif %}
+        {% if page.lang == "zh-CN" %}<span class="active" aria-current="page">简中</span>{% else %}<a href="{{ page.alternate_zh }}" lang="zh-CN">简中</a>{% endif %}
+      </nav>
+    {% endif %}
+    <a class="brand-button" href="{{ company }}" aria-label="Fuzzy Technologies">{% include brand-logo.html %}</a>
+  </div>
+</header>
+
+<p><a href="/manuals/1337/0.3.0/{{ locale }}/">{{ handbook }} · 0.3.0</a> · <a href="/1337/api/0.3.0/{{ locale }}/">Python API · 0.3.0</a></p>
+
+<article>
+  {{ content }}
+</article>
+
+{% include site-footer.html %}
