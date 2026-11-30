@@ -34,6 +34,8 @@
 
 ## Product pages
 
+The 1337 homepage card describes the product's purpose and audience across releases. Update the localized 1337 product pages with new features and examples.
+
 | Project                   | English                                                                          | Русский                                                                          | 简中                                                                                 |
 | ------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- | ---------------------------------------------------------------------------------- |
 | 📊 Fuzzy Market Analytics  | [FMA / EN](https://fuzzy-technologies.github.io/FMA/)                            | [FMA / RU](https://fuzzy-technologies.github.io/ru/FMA/)                         | [FMA / 简中](https://fuzzy-technologies.github.io/zh-cn/FMA/)                        |
