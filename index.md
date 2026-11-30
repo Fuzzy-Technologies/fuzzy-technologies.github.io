@@ -50,7 +50,7 @@ alternate_zh: /zh-cn/
   <section class="project-card featured">
     <span class="card-label">Security · AI · Open Source</span>
     <h3>🛡️ 1337 Security Workbench</h3>
-    <p>Reopen a saved workspace offline to trace findings back to their original evidence and export reports in JSON, SARIF, HTML or JUnit.</p>
+    <p>Teams and AI agents can reopen a saved workspace offline, check findings against the original evidence and export JSON, SARIF, HTML or JUnit reports for CI.</p>
     <div class="project-links">
       <a href="/1337/">Learn more →</a>
       <a href="https://github.com/Fuzzy-Technologies/1337">GitHub →</a>
