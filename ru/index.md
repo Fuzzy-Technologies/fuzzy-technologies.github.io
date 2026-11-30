@@ -50,7 +50,7 @@ alternate_zh: /zh-cn/
   <section class="project-card featured">
     <span class="card-label">Безопасность · ИИ · Открытый код</span>
     <h3>🛡️ 1337 Security Workbench</h3>
-    <p>Открытое рабочее место для пентеста, расследования инцидентов и автоматизации ИБ. Архитектура рассчитана на ИИ-агентов.</p>
+    <p>В сохранённом рабочем пространстве можно без сети посмотреть, на каких данных основаны результаты проверок, и выгрузить отчёт в формате JSON, SARIF, HTML или JUnit.</p>
     <div class="project-links">
       <a href="/1337/ru/">Подробнее →</a>
       <a href="https://github.com/Fuzzy-Technologies/1337">GitHub →</a>

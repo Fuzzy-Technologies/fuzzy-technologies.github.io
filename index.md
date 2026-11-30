@@ -50,7 +50,7 @@ alternate_zh: /zh-cn/
   <section class="project-card featured">
     <span class="card-label">Security · AI · Open Source</span>
     <h3>🛡️ 1337 Security Workbench</h3>
-    <p>Open security workbench for pentesting, incident investigation and security automation, with an architecture designed for AI agents.</p>
+    <p>Reopen a saved workspace offline to trace findings back to their original evidence and export reports in JSON, SARIF, HTML or JUnit.</p>
     <div class="project-links">
       <a href="/1337/">Learn more →</a>
       <a href="https://github.com/Fuzzy-Technologies/1337">GitHub →</a>

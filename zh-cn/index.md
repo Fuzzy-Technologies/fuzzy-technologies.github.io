@@ -50,7 +50,7 @@ alternate_zh: /zh-cn/
   <section class="project-card featured">
     <span class="card-label">安全 · AI · 开源</span>
     <h3>🛡️ 1337 Security Workbench</h3>
-    <p>面向渗透测试、事件调查与安全自动化的开源安全工作台，架构兼顾 AI 智能体。</p>
+    <p>离线打开已保存的工作区，追溯安全发现的证据来源，并导出 JSON、SARIF、HTML 或 JUnit 格式的报告。</p>
     <div class="project-links">
       <a href="/1337/zh-cn/">了解更多 →</a>
       <a href="https://github.com/Fuzzy-Technologies/1337">GitHub →</a>
