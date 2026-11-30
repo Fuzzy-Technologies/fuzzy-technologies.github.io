@@ -25,6 +25,8 @@
 
 ## Project documentation
 
+1337 Community 0.3.0 operator handbook · [English](https://fuzzy-technologies.com/manuals/1337/0.3.0/en/) · [Русский](https://fuzzy-technologies.com/manuals/1337/0.3.0/ru/) · [简体中文](https://fuzzy-technologies.com/manuals/1337/0.3.0/zh-cn/)
+
 - [Localization policy](docs/LOCALIZATION.md)
 - [Previous and new website URLs](docs/DOMAIN_MIGRATION.md)
 - [Public terminology guide](docs/TERMINOLOGY.md)
