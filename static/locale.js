@@ -7,6 +7,9 @@
   'use strict';
 
   const preferenceKey = 'ft.language.v1';
+  const geoAttemptKey = 'ft.language.geo-attempted.v1';
+  const inputEvents = ['pointerdown', 'keydown', 'wheel', 'touchstart'];
+  const geoTimeoutMs = 750;
 
   function normalizeLanguage(value) {
     if (typeof value !== 'string') return null;
@@ -71,7 +74,33 @@
     });
   }
 
-  function start(win) {
+  async function firstEntryCountry(win, url) {
+    if (!win.fetch || !win.AbortController) return null;
+    const controller = new win.AbortController();
+    const cancel = () => controller.abort();
+    const timer = win.setTimeout(cancel, geoTimeoutMs);
+    for (const name of inputEvents) {
+      win.document.addEventListener(name, cancel, { once: true, passive: true, capture: true });
+    }
+    try {
+      // Read only the country code. Never persist the trace or the visitor's IP.
+      const response = await win.fetch('https://www.cloudflare.com/cdn-cgi/trace', {
+        credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store',
+        mode: 'cors', signal: controller.signal
+      });
+      if (!response.ok) return null;
+      const match = (await response.text()).match(/^loc=([A-Z]{2})\s*$/m);
+      if (controller.signal.aborted || win.location.href !== url.href || savedPreference(win)) return null;
+      return match ? match[1] : null;
+    } catch (_) {
+      return null;
+    } finally {
+      win.clearTimeout(timer);
+      for (const name of inputEvents) win.document.removeEventListener(name, cancel, true);
+    }
+  }
+
+  async function start(win) {
     if (!win || !win.document) return;
     if (win.document.readyState === 'loading') {
       win.document.addEventListener('DOMContentLoaded', function () { bindSwitcher(win); }, { once: true });
@@ -101,8 +130,21 @@
       if (win.document.referrer && new URL(win.document.referrer).origin === url.origin) return;
     } catch (_) { /* An unreadable referrer does not establish an internal visit. */ }
 
-    const target = destination(url.href, savedPreference(win));
-    if (target) win.location.replace(target);
+    const saved = savedPreference(win);
+    if (saved) {
+      const target = destination(url.href, saved);
+      if (target) win.location.replace(target);
+      return;
+    }
+
+    // The heuristic applies once per tab, only to a neutral first entry.
+    if (url.searchParams.has('lang') || (navigation && navigation.type === 'reload')) return;
+    if (read(win, 'sessionStorage', geoAttemptKey) === '1') return;
+    write(win, 'sessionStorage', geoAttemptKey, '1');
+    const country = await firstEntryCountry(win, url);
+    if (country === 'RU' && win.location.href === url.href && !savedPreference(win)) {
+      win.location.replace(destination(url.href, 'ru'));
+    }
   }
 
   return { normalizeLanguage, entryPath, destination, savePreference, savedPreference, start };
