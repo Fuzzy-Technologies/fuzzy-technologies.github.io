@@ -5,7 +5,6 @@ title: "Быстрый старт для Community 0.3.0 · Fuzzy Technologies"
 permalink: /manuals/1337/0.3.0/ru/quickstart/
 alternate_en: /manuals/1337/0.3.0/en/quickstart/
 alternate_ru: /manuals/1337/0.3.0/ru/quickstart/
-alternate_zh: /manuals/1337/0.3.0/zh-cn/quickstart/
 ---
 
 # Быстрый старт для Community 0.3.0

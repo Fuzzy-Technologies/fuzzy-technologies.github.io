@@ -18,7 +18,6 @@ class TestProjectNavigation(unittest.TestCase):
         self.site_dir = Path(temporary_directory.name)
         self._WriteHome("en", "", "/FuzzyRoutines/")
         self._WriteHome("ru", "ru", "/FuzzyRoutines/ru/")
-        self._WriteHome("zh-CN", "zh-cn", "/FuzzyRoutines/zh-CN/")
 
     def _WriteHome(self, lang, directory, target, *, duplicate=False, price_target=None):
         """Write a minimal HTML route, keeping external repository links separate."""
@@ -31,7 +30,7 @@ class TestProjectNavigation(unittest.TestCase):
             project_link *= 2
 
         if price_target is None:
-            price_target = {"en": "/PriceGenerator/", "ru": "/PriceGenerator/ru/", "zh-CN": "/PriceGenerator/zh-CN/"}[lang]
+            price_target = {"en": "/PriceGenerator/", "ru": "/PriceGenerator/ru/"}[lang]
 
         path.write_text(
             f'<html lang="{lang}"><body>{project_link}<a href="{price_target}">PriceGenerator</a>'
@@ -45,7 +44,7 @@ class TestProjectNavigation(unittest.TestCase):
 
         for origin in ("https://fuzzy-technologies.com", "https://www.example.test"):
             with self.subTest(origin=origin):
-                self.assertEqual(ValidateProjectNavigation(self.site_dir, origin), 6)
+                self.assertEqual(ValidateProjectNavigation(self.site_dir, origin), 4)
 
     def test_RussianEnglishFallbackIsRejected(self):
         """Reproduce the Russian card incorrectly opening the English project."""
@@ -55,20 +54,9 @@ class TestProjectNavigation(unittest.TestCase):
         with self.assertRaisesRegex(AssertionError, "Wrong FuzzyRoutines locale at /ru/"):
             ValidateProjectNavigation(self.site_dir, "https://fuzzy-technologies.com")
 
-    def test_PriceGeneratorPreservesTheProjectChineseLocale(self):
-        """Reject an English product landing from the Chinese company homepage."""
-
-        self._WriteHome("zh-CN", "zh-cn", "/FuzzyRoutines/zh-CN/", price_target="/PriceGenerator/")
-
-        with self.assertRaisesRegex(AssertionError, "expected /PriceGenerator/zh-CN/"):
-            ValidateProjectNavigation(self.site_dir, "https://fuzzy-technologies.com")
-
-    def test_ChineseRouteCaseIsProtected(self):
-        """Distinguish the company zh-cn prefix from the project's zh-CN path."""
-
-        self._WriteHome("zh-CN", "zh-cn", "/FuzzyRoutines/zh-cn/")
-
-        with self.assertRaisesRegex(AssertionError, "expected /FuzzyRoutines/zh-CN/"):
+    def test_RussianPriceGeneratorMustPreserveLocale(self):
+        self._WriteHome("ru", "ru", "/FuzzyRoutines/ru/", price_target="/PriceGenerator/")
+        with self.assertRaisesRegex(AssertionError, "expected /PriceGenerator/ru/"):
             ValidateProjectNavigation(self.site_dir, "https://fuzzy-technologies.com")
 
     def test_MissingProjectLinkIsRejected(self):

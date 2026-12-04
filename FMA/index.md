@@ -5,7 +5,6 @@ title: Fuzzy Market Analytics
 description: Fuzzy Market Analytics services use statistics, probability models, anomaly filtering and fuzzy logic for market analysis and trading automation.
 alternate_en: /FMA/
 alternate_ru: /ru/FMA/
-alternate_zh: /zh-cn/FMA/
 ---
 
 <header class="site-header">
@@ -14,7 +13,6 @@ alternate_zh: /zh-cn/FMA/
     <nav class="language-switch" aria-label="Language">
       <span class="active" aria-current="page">EN</span>
       <a href="/ru/FMA/" lang="ru">RU</a>
-      <a href="/zh-cn/FMA/" lang="zh-CN">简中</a>
     </nav>
     <a class="brand-button" href="/" aria-label="Back to Fuzzy Technologies">
       {% include brand-logo.html %}

@@ -5,7 +5,6 @@ title: "1337 Community 0.3.0 operator handbook · Fuzzy Technologies"
 permalink: /manuals/1337/0.3.0/en/
 alternate_en: /manuals/1337/0.3.0/en/
 alternate_ru: /manuals/1337/0.3.0/ru/
-alternate_zh: /manuals/1337/0.3.0/zh-cn/
 ---
 
 # 1337 Community 0.3.0 operator handbook

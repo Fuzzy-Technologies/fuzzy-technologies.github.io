@@ -6,7 +6,6 @@ description: Fuzzy Technologies объединяет прикладные исс
 keywords: Fuzzy Technologies, информационная безопасность, ИИ агенты, облачная автоматизация, VPN, количественные системы, алгоритмическая торговля, нечёткая логика, история математики, open source, Python, исследования
 alternate_en: /
 alternate_ru: /ru/
-alternate_zh: /zh-cn/
 ---
 
 <header class="site-header">
@@ -15,7 +14,6 @@ alternate_zh: /zh-cn/
     <nav class="language-switch" aria-label="Язык">
       <a href="/" lang="en">EN</a>
       <span class="active" aria-current="page">RU</span>
-      <a href="/zh-cn/" lang="zh-CN">简中</a>
     </nav>
     <a class="brand-button" href="/ru/" aria-label="Главная Fuzzy Technologies">
       {% include brand-logo.html %}

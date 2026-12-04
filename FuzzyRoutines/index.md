@@ -7,7 +7,6 @@ keywords: FuzzyRoutines, Python, fuzzy logic, fuzzy sets, membership functions, 
 permalink: /FuzzyRoutines/
 alternate_en: /FuzzyRoutines/
 alternate_ru: /ru/FuzzyRoutines/
-alternate_zh: /zh-cn/FuzzyRoutines/
 ---
 
 <header class="site-header">
@@ -16,7 +15,6 @@ alternate_zh: /zh-cn/FuzzyRoutines/
     <nav class="language-switch" aria-label="Language">
       <span class="active" aria-current="page">EN</span>
       <a href="/ru/FuzzyRoutines/" lang="ru">RU</a>
-      <a href="/zh-cn/FuzzyRoutines/" lang="zh-CN">简中</a>
     </nav>
     <a class="brand-button" href="/" aria-label="Back to Fuzzy Technologies">
       {% include brand-logo.html %}

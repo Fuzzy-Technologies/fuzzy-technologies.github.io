@@ -43,15 +43,14 @@ Internal repository language is English:
 
 Public site localization is the exception.
 
-Canonical public language is English. Russian and Simplified Chinese are adaptive localizations governed by [docs/LOCALIZATION.md](docs/LOCALIZATION.md) and [docs/TERMINOLOGY.md](docs/TERMINOLOGY.md).
+Canonical public language is English. Russian is an adaptive localization governed by [docs/LOCALIZATION.md](docs/LOCALIZATION.md) and [docs/TERMINOLOGY.md](docs/TERMINOLOGY.md).
 
 ## 3. Public locales
 
 Supported company-site locales:
 
 - English — canonical and default;
-- Russian — adaptive professional localization;
-- Simplified Chinese (`zh-CN`) — adaptive professional localization.
+- Russian — adaptive professional localization.
 
 A localized page must preserve the canonical meaning, maturity, limitations, and claims while using natural local professional language.
 
@@ -81,11 +80,10 @@ For a public-copy change:
 
 1. update or verify the canonical English meaning;
 2. review the Russian adaptation;
-3. review the Simplified Chinese adaptation;
-4. preserve product names, versions, commands, URLs, and factual constraints;
-5. validate that no locale introduces stronger or weaker claims;
-6. validate cross-language navigation and metadata;
-7. review the exact diff.
+3. preserve product names, versions, commands, URLs, and factual constraints;
+4. validate that no locale introduces stronger or weaker claims;
+5. validate cross-language navigation and metadata;
+6. review the exact diff.
 
 Do not use machine translation output as final public copy without practitioner-level review.
 
@@ -160,7 +158,6 @@ A site change is done only when all applicable items are true:
 
 - canonical English meaning is correct;
 - Russian localization is reviewed where affected;
-- Simplified Chinese localization is reviewed where affected;
 - links are valid or unresolved destinations are explicitly reported;
 - no stale repository-owner URLs remain in the changed scope;
 - product maturity and claims are consistent across locales;

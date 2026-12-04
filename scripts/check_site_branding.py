@@ -9,7 +9,6 @@ LOGO_URL = "/static/images/FuzzyTechnologies-Logo-registered.svg"
 HINTS = {
     "en": "Trademark No. 1276641 — registration certificate (Russian FIPS/Rospatent website)",
     "ru": "Товарный знак № 1276641 — свидетельство Роспатента",
-    "zh-CN": "第 1276641 号商标 — 注册证书（俄罗斯 FIPS/Rospatent 网站）",
 }
 
 

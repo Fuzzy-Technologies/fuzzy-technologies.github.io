@@ -10,10 +10,7 @@ layout: default
   {% assign home_url = "/ru/" %}
   {% assign articles_url = "/ru/articles/" %}
   {% assign articles_label = "Все статьи" %}
-{% elsif article_lang == "zh-CN" %}
-  {% assign home_url = "/zh-cn/" %}
-  {% assign articles_url = "/zh-cn/articles/" %}
-  {% assign articles_label = "所有文章" %}
+
 {% endif %}
 
 <header class="site-header">
@@ -32,11 +29,6 @@ layout: default
         <a href="{{ page.alternate_ru }}" lang="ru">RU</a>
       {% endif %}
 
-      {% if article_lang == "zh-CN" %}
-        <span class="active" aria-current="page">简中</span>
-      {% elsif page.alternate_zh %}
-        <a href="{{ page.alternate_zh }}" lang="zh-CN">简中</a>
-      {% endif %}
     </nav>
 
     <a class="brand-button" href="{{ home_url }}" aria-label="Fuzzy Technologies home">
@@ -95,10 +87,7 @@ layout: default
   {% assign navigation_label = "Навигация по статьям" %}
   {% assign next_label = "Следующая статья" %}
   {% assign previous_label = "Предыдущая статья" %}
-{% elsif article_lang == "zh-CN" %}
-  {% assign navigation_label = "文章导航" %}
-  {% assign next_label = "下一篇" %}
-  {% assign previous_label = "上一篇" %}
+
 {% endif %}
 
 {% assign locale_articles = site.pages | where: "layout", "article" | where: "lang", article_lang | sort: "date" | reverse %}

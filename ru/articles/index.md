@@ -7,5 +7,4 @@ keywords: Fuzzy Technologies, статьи, исследования, инжен
 permalink: /ru/articles/
 alternate_en: /articles/
 alternate_ru: /ru/articles/
-alternate_zh: /zh-cn/articles/
 ---

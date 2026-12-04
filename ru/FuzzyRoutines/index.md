@@ -7,7 +7,6 @@ keywords: FuzzyRoutines, Python, нечёткая логика, нечёткие
 permalink: /ru/FuzzyRoutines/
 alternate_en: /FuzzyRoutines/
 alternate_ru: /ru/FuzzyRoutines/
-alternate_zh: /zh-cn/FuzzyRoutines/
 ---
 
 <header class="site-header">
@@ -16,7 +15,6 @@ alternate_zh: /zh-cn/FuzzyRoutines/
     <nav class="language-switch" aria-label="Язык">
       <a href="/FuzzyRoutines/" lang="en">EN</a>
       <span class="active" aria-current="page">RU</span>
-      <a href="/zh-cn/FuzzyRoutines/" lang="zh-CN">简中</a>
     </nav>
     <a class="brand-button" href="/ru/" aria-label="Назад на Fuzzy Technologies">
       {% include brand-logo.html %}
