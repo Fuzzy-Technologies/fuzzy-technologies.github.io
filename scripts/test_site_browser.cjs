@@ -19,7 +19,12 @@ const output = process.env.SITE_BROWSER_OUTPUT || '_browser-test-results';
     const geoRequests = [];
     page.on('pageerror', error => errors.push(error.message));
     await context.route(/https:\/\/(?:mc\.yandex\.ru|fonts\.googleapis\.com|cdn\.jsdelivr\.net)\//, route => route.abort());
-    await context.route('https://www.cloudflare.com/cdn-cgi/trace', route => { geoRequests.push(route.request().url()); return route.abort(); });
+    await context.route('https://www.cloudflare.com/cdn-cgi/trace', route => {
+      geoRequests.push(route.request().url());
+      if (options.geoError) return route.abort();
+      return route.fulfill({ status: 200, contentType: 'text/plain',
+        headers: { 'access-control-allow-origin': '*' }, body: 'loc=' + (options.country || 'US') + '\n' });
+    });
     if (options.blocked) await context.addInitScript(() => {
       for (const key of ['localStorage', 'sessionStorage']) Object.defineProperty(window, key, { get() { throw new DOMException('Storage denied', 'SecurityError'); } });
     });
@@ -34,7 +39,8 @@ const output = process.env.SITE_BROWSER_OUTPUT || '_browser-test-results';
       await session.page.waitForURL(url => url.pathname === expected, { timeout: 10000 });
       assert.equal(new URL(session.page.url()).pathname, expected, name);
       assert.deepEqual(session.errors, [], name + ': unexpected browser errors');
-      if (options.noGeo) assert.equal(session.geoRequests.length, 0, name + ': geo must not override browser/manual language');
+      if (options.noGeo) assert.equal(session.geoRequests.length, 0, name + ': geo must not override explicit routes or manual language');
+      else assert.equal(session.geoRequests.length, 1, name + ': one first-entry country lookup');
       if (options.query) {
         assert.equal(new URL(session.page.url()).search, '?q=a%20b');
         assert.equal(new URL(session.page.url()).hash, '#anchor');
@@ -50,10 +56,15 @@ const output = process.env.SITE_BROWSER_OUTPUT || '_browser-test-results';
 
   for (const width of [1440, 390]) {
     for (const language of ['ru-RU', 'zh-CN', 'en-US']) {
-      await check('home-' + language + '-' + width, { locale: language, width, noGeo: true, screenshot: true }, '/', '/');
-      await check('catalogue-' + language + '-' + width, { locale: language, width, noGeo: true, query: true }, '/articles/?q=a%20b#anchor', '/articles/');
+      await check('home-' + language + '-' + width, { locale: language, width, screenshot: true }, '/', '/');
+      await check('catalogue-' + language + '-' + width, { locale: language, width, query: true }, '/articles/?q=a%20b#anchor', '/articles/');
     }
   }
+  await check('Russian-IP-home', { locale: 'en-US', country: 'RU' }, '/', '/ru/');
+  await check('Russian-IP-catalogue', { locale: 'en-US', country: 'RU', query: true }, '/articles/?q=a%20b#anchor', '/ru/articles/');
+  await check('non-Russian-IP-Russian-browser', { locale: 'ru-RU', country: 'KZ' }, '/', '/');
+  await check('Chinese-IP-remains-English', { locale: 'zh-CN', country: 'CN' }, '/', '/');
+  await check('lookup-failure-remains-English', { locale: 'ru-RU', geoError: true }, '/', '/');
   await check('saved-English', { locale: 'ru-RU', saved: 'en', country: 'RU', noGeo: true }, '/', '/');
   await check('saved-Russian', { locale: 'en-US', saved: 'ru', noGeo: true }, '/articles/', '/ru/articles/');
   await check('explicit-Russian-URL', { locale: 'zh-CN', noGeo: true }, '/ru/', '/ru/');
@@ -70,7 +81,7 @@ const output = process.env.SITE_BROWSER_OUTPUT || '_browser-test-results';
   await check('deep-product', { locale: 'ru-RU', noGeo: true }, '/FMA/', '/FMA/');
 
   for (const blocked of [false, true]) {
-    const session = await setup({ locale: 'ru-RU', blocked });
+    const session = await setup({ locale: 'ru-RU', blocked, country: 'RU' });
     try {
       await session.page.goto(origin + '/ru/', { waitUntil: 'domcontentloaded' });
       const english = session.page.locator('.language-switch a[lang="en"]');
