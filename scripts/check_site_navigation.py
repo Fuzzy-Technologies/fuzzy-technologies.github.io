@@ -8,18 +8,14 @@ from urllib.parse import urljoin, urlsplit
 LOCALES = {
     "en": ("/FMA/", "/articles/", "All articles"),
     "ru": ("/ru/FMA/", "/ru/articles/", "\u0412\u0441\u0435 \u0441\u0442\u0430\u0442\u044c\u0438"),
-    "zh-CN": ("/zh-cn/FMA/", "/zh-cn/articles/", "\u6240\u6709\u6587\u7ae0"),
 }
 REDIRECTS = {
     "/FMA/en/": "/FMA/",
     "/FMA/en/instruments.html": "/FMA/instruments.html",
-    "/FMA/zh-cn/": "/zh-cn/FMA/",
-    "/FMA/zh-cn/instruments.html": "/zh-cn/FMA/instruments.html",
 }
 PROJECT_HOMEPAGES = {
     "en": ("/", ""),
     "ru": ("/ru/", "ru/"),
-    "zh-CN": ("/zh-cn/", "zh-CN/"),
 }
 
 
@@ -136,6 +132,10 @@ def ValidateProjectNavigation(site_dir, site_url):
 def Validate(site_dir, site_url):
     """Check canonical routes, locale-preserving links and article returns."""
 
+    assert not any("zh-cn" in (part.lower() for part in path.relative_to(site_dir).parts) for path in site_dir.rglob("*")), "Chinese routes must not be built."
+    sitemap = site_dir / "sitemap.xml"
+    if sitemap.is_file():
+        assert "zh-cn" not in sitemap.read_text(encoding="utf-8").lower(), "Chinese routes must not appear in the sitemap."
     project_pages = ValidateProjectNavigation(site_dir, site_url)
     fma_pages = 0
 
@@ -159,6 +159,9 @@ def Validate(site_dir, site_url):
 
     for old_url, target in REDIRECTS.items():
         page = ReadPage(site_dir, old_url)
+        assert page.lang == "en" and not page.alternates, f"Unexpected redirect metadata at {old_url}."
+        assert 'name="robots" content="noindex"' in page.text, f"Indexable redirect at {old_url}."
+        assert ReadPage(site_dir, target).lang == "en", f"Non-English redirect target at {old_url}."
         assert page.canonical == site_url + target, f"Wrong redirect canonical at {old_url}."
         assert any(link.get("href") == target for link in page.links), f"Missing fallback at {old_url}."
         assert "window.location.replace" in page.text, f"Missing redirect at {old_url}."
@@ -176,6 +179,13 @@ def Validate(site_dir, site_url):
 
         if public_path in REDIRECTS:
             continue
+
+        assert page.lang in (None, "en", "ru"), f"Unexpected content language at {public_path}: {page.lang}."
+        assert set(page.alternates) <= {"en", "ru", "x-default"}, f"Unsupported alternate at {public_path}."
+        for _, _, reference in page.references:
+            target = urlsplit(urljoin(site_url + public_path, reference))
+            if target.netloc == urlsplit(site_url).netloc:
+                assert "zh-cn" not in target.path.lower().split("/"), f"Legacy Chinese link at {public_path}: {reference}."
 
         for link in page.links:
             destination = urlsplit(urljoin(site_url + public_path, link.get("href", "")))

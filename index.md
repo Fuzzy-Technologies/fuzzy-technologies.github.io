@@ -6,7 +6,6 @@ description: Fuzzy Technologies brings applied research and engineering to tradi
 keywords: Fuzzy Technologies, cybersecurity, AI agents, security engineering, quantitative systems, algorithmic trading, fuzzy logic, cloud automation, VPN, history of mathematics, open source, Python, research
 alternate_en: /
 alternate_ru: /ru/
-alternate_zh: /zh-cn/
 ---
 
 <header class="site-header">
@@ -15,7 +14,6 @@ alternate_zh: /zh-cn/
     <nav class="language-switch" aria-label="Language">
       <span class="active" aria-current="page">EN</span>
       <a href="/ru/" lang="ru">RU</a>
-      <a href="/zh-cn/" lang="zh-CN">简中</a>
     </nav>
     <a class="brand-button" href="/" aria-label="Fuzzy Technologies home">
       {% include brand-logo.html %}

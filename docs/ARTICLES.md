@@ -1,6 +1,6 @@
 # Article publishing contract
 
-English is the canonical article language. Russian and Simplified Chinese articles are adaptive localizations and use the same metadata and public URL structure.
+English is the canonical article language. Russian articles are adaptive localizations and use the same metadata and public URL structure.
 
 Start with the [step-by-step publishing guide](ARTICLE_PUBLISHING.md) and [copyable templates](https://github.com/Fuzzy-Technologies/fuzzy-technologies.github.io/tree/master/_templates/articles/). The owner-approved archive migration publishes full Russian articles with clearly marked English placeholders.
 
@@ -16,7 +16,7 @@ The shared article layout adds navigation after the article and before the site 
 | -------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `layout`             | Must be `article` for a published article and for automatic index inclusion.                                                                                  |
 | `math`               | Set to `true` when the article uses LaTeX. This loads MathJax only for that page. Use `$...$` for inline math and fenced `math` blocks for display equations. |
-| `lang`               | Page locale: `en`, `ru`, or `zh-CN`. It controls index membership, document language, and localized layout text.                                              |
+| `lang`               | Page locale: `en` or `ru`. It controls index membership, document language, and localized layout text.                                              |
 | `title`              | Canonical website article title shown on the article page and index.                                                                                          |
 | `market_title`       | Alternative title for MQL5/Market publication or export. It is preserved but is not shown as the website title.                                               |
 | `description`        | Page description metadata for search and social previews. It is separate from the editorial index teaser.                                                     |
@@ -29,7 +29,6 @@ The shared article layout adds navigation after the article and before the site 
 | `permalink`          | Stable public URL for the localized article.                                                                                                                  |
 | `alternate_en`       | English version URL, used by the language switch and `hreflang`.                                                                                              |
 | `alternate_ru`       | Russian version URL, used by the language switch and `hreflang`.                                                                                              |
-| `alternate_zh`       | Simplified Chinese version URL, used by the language switch and `hreflang="zh-CN"`.                                                                           |
 | `preview_image`      | Editorial image shown on the Articles index. It is not rendered automatically inside the article.                                                             |
 | `preview_text`       | Short editorial teaser shown on the Articles index. It must not contain figure numbering.                                                                     |
 | `cover_image`        | Separate social/share cover used for Open Graph and Twitter large-image metadata. It is not rendered in the article body or used as the index image.          |

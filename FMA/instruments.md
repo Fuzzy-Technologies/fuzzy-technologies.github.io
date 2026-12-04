@@ -5,7 +5,6 @@ title: Fuzzy Market Analytics — Instruments
 description: List of market instruments currently tracked by Fuzzy Market Analytics.
 alternate_en: /FMA/instruments.html
 alternate_ru: /ru/FMA/instruments.html
-alternate_zh: /zh-cn/FMA/instruments.html
 ---
 
 <header class="site-header">
@@ -14,7 +13,6 @@ alternate_zh: /zh-cn/FMA/instruments.html
     <nav class="language-switch" aria-label="Language">
       <span class="active" aria-current="page">EN</span>
       <a href="/ru/FMA/instruments.html" lang="ru">RU</a>
-      <a href="/zh-cn/FMA/instruments.html" lang="zh-CN">简中</a>
     </nav>
     <a class="brand-button" href="/" aria-label="Back to Fuzzy Technologies">
       {% include brand-logo.html %}

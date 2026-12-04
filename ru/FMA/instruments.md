@@ -3,7 +3,6 @@ layout: default
 lang: ru
 alternate_en: /FMA/instruments.html
 alternate_ru: /ru/FMA/instruments.html
-alternate_zh: /zh-cn/FMA/instruments.html
 title: Fuzzy Market Analytics — Инструменты
 description: Сервисы биржевых сигналов Fuzzy Market Analytics на основе статистики, вероятностей и нечёткой логики. Список анализируемых инструментов.
 ---
@@ -14,7 +13,6 @@ description: Сервисы биржевых сигналов Fuzzy Market Analy
     <nav class="language-switch" aria-label="Язык">
       <a href="/FMA/instruments.html" lang="en">EN</a>
       <span class="active" aria-current="page">RU</span>
-      <a href="/zh-cn/FMA/instruments.html" lang="zh-CN">简中</a>
     </nav>
     <a class="brand-button" href="/ru/" aria-label="Назад на Fuzzy Technologies">
       {% include brand-logo.html %}

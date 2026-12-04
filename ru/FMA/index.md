@@ -3,7 +3,6 @@ layout: default
 lang: ru
 alternate_en: /FMA/
 alternate_ru: /ru/FMA/
-alternate_zh: /zh-cn/FMA/
 title: Fuzzy Market Analytics
 description: Сервисы биржевых сигналов Fuzzy Market Analytics на основе статистики, вероятностей и нечёткой логики. Отбор сильных сигналов выполняется по фазе, тренду и встроенной модели риска — прозрачная методика, без шума, без рекламы.
 ---
@@ -14,7 +13,6 @@ description: Сервисы биржевых сигналов Fuzzy Market Analy
     <nav class="language-switch" aria-label="Язык">
       <a href="/FMA/" lang="en">EN</a>
       <span class="active" aria-current="page">RU</span>
-      <a href="/zh-cn/FMA/" lang="zh-CN">简中</a>
     </nav>
     <a class="brand-button" href="/ru/" aria-label="Назад на Fuzzy Technologies">
       {% include brand-logo.html %}
