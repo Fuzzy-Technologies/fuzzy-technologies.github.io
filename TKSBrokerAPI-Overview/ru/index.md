@@ -25,7 +25,7 @@ description: CLI и библиотека Python для REST API Т-Инвест�
 <a href="/ru/TKSBrokerAPI-Overview/">
   <img src="/static/images/TKSBrokerAPI-Logo.png" alt="TKSBrokerAPI Logo">
 </a><br>
-<a href="https://t.me/TKSBrokerAPI/19"><i>Телеграм-канал разработчиков платформы: ➤ @TKSBrokerAPI</i></a><br><br>
+<a href="https://web.telegram.org/k/#@FuzzyMarketAnalytics"><i>Новости платформы публикуются в Telegram-канале Fuzzy Market Analytics.</i></a><br><br>
 
 ⚙️ **TKSBrokerAPI** — платформа с открытым исходным кодом для сбора биржевых данных и автоматизации торговли через REST API Т-Инвестиций. Версия 1.6.287 поддерживает Python 3.12 и 3.13 и работает как с брокерским счётом, так и с песочницей.
 
