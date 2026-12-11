@@ -41,7 +41,7 @@ The 1337 homepage card describes the product's purpose and audience across relea
 | ------------------------- | -------------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
 | 📊 Fuzzy Market Analytics  | [FMA / EN](https://fuzzy-technologies.github.io/FMA/)                            | [FMA / RU](https://fuzzy-technologies.github.io/ru/FMA/)                         |
 | 💼 FMA instruments         | [Instruments / EN](https://fuzzy-technologies.github.io/FMA/instruments.html)    | [Инструменты / RU](https://fuzzy-technologies.github.io/ru/FMA/instruments.html) |
-| ⚙️ TKSBrokerAPI           | [TKSBrokerAPI / EN](https://fuzzy-technologies.github.io/TKSBrokerAPI/en/)       | [TKSBrokerAPI / RU](https://fuzzy-technologies.github.io/TKSBrokerAPI/)          |
+| ⚙️ TKSBrokerAPI           | [TKSBrokerAPI / EN](https://fuzzy-technologies.com/TKSBrokerAPI-Overview/)       | [TKSBrokerAPI / RU](https://fuzzy-technologies.com/ru/TKSBrokerAPI-Overview/)          |
 | 🧮 FuzzyRoutines           | [FuzzyRoutines / EN](https://fuzzy-technologies.github.io/FuzzyRoutines/)        | [FuzzyRoutines / RU](https://fuzzy-technologies.github.io/ru/FuzzyRoutines/)     |
 
 ## Links

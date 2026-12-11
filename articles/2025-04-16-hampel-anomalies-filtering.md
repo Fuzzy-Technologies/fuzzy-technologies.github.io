@@ -211,7 +211,7 @@ The Hampel method does not replace machine learning; it is a basic filter that i
 
 - 🌐 The full signal FAQ and an explanation of FMA methods: [Fuzzy Market Analytics](/FMA/)
 
-- ⚙️ The TKSBrokerAPI platform: [TKSBrokerAPI](/TKSBrokerAPI/)
+- ⚙️ The TKSBrokerAPI platform: [TKSBrokerAPI](/TKSBrokerAPI-Overview/)
 
 ## Further reading
 

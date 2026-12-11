@@ -69,7 +69,7 @@ alternate_ru: /ru/
     <h3>⚙️ TKSBrokerAPI</h3>
     <p>Открытая Python-платформа для API Т-Инвестиций, сбора и обработки рыночных данных, аналитики и автоматизации торговых сценариев.</p>
     <div class="project-links">
-      <a href="/TKSBrokerAPI/">Подробнее →</a>
+      <a href="/ru/TKSBrokerAPI-Overview/">Подробнее →</a>
       <a href="https://github.com/Fuzzy-Technologies/TKSBrokerAPI">GitHub →</a>
     </div>
   </section>
