@@ -27,7 +27,7 @@ alternate_ru: /ru/TKSBrokerAPI-Overview/
   <img src="/static/images/TKSBrokerAPI-Logo.png" alt="TKSBrokerAPI Logo">
 </a>
 
-<a href="https://t.me/TKSBrokerAPI/19"><i>Developer channel: ➤ @TKSBrokerAPI</i></a>
+<a href="https://web.telegram.org/k/#@FuzzyMarketAnalytics"><i>Platform news is published in the Fuzzy Market Analytics Telegram channel.</i></a>
 
 ⚙️ **TKSBrokerAPI** is an open-source Python platform for collecting market data and automating trading through the T-Invest REST API. Version 1.6.287 supports Python 3.12 and 3.13 and connects to both brokerage and sandbox accounts.
 
