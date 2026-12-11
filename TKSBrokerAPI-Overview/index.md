@@ -3,7 +3,7 @@ layout: default
 permalink: /TKSBrokerAPI-Overview/
 lang: en
 title: TKSBrokerAPI
-description: Open-source Python platform for T-Investments REST API, market-data collection, analytics and trading automation.
+description: Python CLI and library for the T-Invest REST API. Query market data and portfolios or automate trading on brokerage and sandbox accounts.
 alternate_en: /TKSBrokerAPI-Overview/
 alternate_ru: /ru/TKSBrokerAPI-Overview/
 ---
@@ -29,7 +29,7 @@ alternate_ru: /ru/TKSBrokerAPI-Overview/
 
 <a href="https://t.me/TKSBrokerAPI/19"><i>Developer channel: ➤ @TKSBrokerAPI</i></a>
 
-⚙️ **TKSBrokerAPI** is an open-source Python platform for working with the T-Investments REST API, collecting market data and automating analytical and trading scenarios.
+⚙️ **TKSBrokerAPI** is an open-source Python platform for collecting market data and automating trading through the T-Invest REST API. Version 1.6.287 supports Python 3.12 and 3.13 and connects to both brokerage and sandbox accounts.
 
 It provides one interface for common tasks: connecting to the broker, reading portfolio and market data, retrieving operations, preparing reports and sending trading commands.
 
@@ -38,17 +38,17 @@ TKSBrokerAPI can be used from the command line or imported as a Python module. I
 ### 📦 Installation
 
 ```shell
-python -m pip install tksbrokerapi
+python -m pip install tksbrokerapi==1.6.287
 ```
 
-See [PyPI](https://pypi.org/project/tksbrokerapi/) for available versions and [GitHub Releases](https://github.com/Fuzzy-Technologies/TKSBrokerAPI/releases) for release notes and container instructions.
+[PyPI 1.6.287](https://pypi.org/project/tksbrokerapi/1.6.287/) provides the Python package. The [GitHub release](https://github.com/Fuzzy-Technologies/TKSBrokerAPI/releases/tag/1.6.287) includes the Docker commands.
 
 ### 📚 Documentation
 
-- [Source code on GitHub](https://github.com/Fuzzy-Technologies/TKSBrokerAPI/tree/develop)
-- [README and examples](https://github.com/Fuzzy-Technologies/TKSBrokerAPI/blob/develop/README.md)
+- [Source code on GitHub](https://github.com/Fuzzy-Technologies/TKSBrokerAPI/tree/1.6.287)
+- [README and examples](https://github.com/Fuzzy-Technologies/TKSBrokerAPI/blob/1.6.287/README_EN.md)
 - [Generated API documentation](/TKSBrokerAPI/docs/tksbrokerapi/TKSBrokerAPI.html)
-- [CHANGELOG](https://github.com/Fuzzy-Technologies/TKSBrokerAPI/blob/develop/CHANGELOG.md)
+- [CHANGELOG](https://github.com/Fuzzy-Technologies/TKSBrokerAPI/blob/1.6.287/CHANGELOG_EN.md)
 
 ### Why TKSBrokerAPI exists
 
@@ -91,55 +91,36 @@ The platform supports two main modes.
 
 #### 1. Command line
 
-Use the CLI for portfolio reports, data export and scripted operations.
+For a sandbox portfolio report, set `TKS_API_TOKEN` to your sandbox token and `TKS_ACCOUNT_ID` to the sandbox account ID.
 
 ```shell
-tksbrokerapi --overview
+tksbrokerapi --sandbox --overview
 ```
 
 The command can produce a Markdown portfolio report with positions, orders, portfolio value and allocation statistics.
 
 #### 2. Python module
 
-Import the platform and build your own analytical or trading workflow:
+This scenario uses the sandbox token from the environment and prints the ticker, instrument name and lot size.
 
 ```python
-from tksbrokerapi.TKSBrokerAPI import TinkoffBrokerServer, uLogger
-from tksbrokerapi.TradeRoutines import *
+from tksbrokerapi.TKSBrokerAPI import TinkoffBrokerServer
 
 
 class TradeScenario(TinkoffBrokerServer):
-    def __init__(self, **kwargs):
-        super().__init__(
-            token=kwargs["userToken"],
-            accountId=kwargs["userAccount"],
-        )
-        self.tickers = []
-        self.curTicker = None
-
-    def Steps(self):
-        uLogger.info(f"Working with: [{self.curTicker}]")
-        pass
-
-    def Run(self):
-        for ticker in self.tickers:
-            self.curTicker = ticker
-            self.Steps()
-
-
-def Trade():
-    trader = TradeScenario(
-        userToken="",
-        userAccount="",
-    )
-    trader.tickers = ["YNDX", "IBM", "GAZP"]
-    trader.Run()
+    def Run(self, tickers):
+        for ticker in tickers:
+            self.ticker = ticker
+            instrument = self.SearchByTicker()
+            if instrument:
+                print(instrument["ticker"], instrument["name"], instrument["lot"])
 
 
 if __name__ == "__main__":
-    Trade()
+    trader = TradeScenario(token=None, sandbox=True)
+    trader.Run(["SBER", "GAZP"])
 ```
 
-More examples are available in the [project README](https://github.com/Fuzzy-Technologies/TKSBrokerAPI).
+More examples are available in the [examples directory](https://github.com/Fuzzy-Technologies/TKSBrokerAPI/tree/1.6.287/docs/examples).
 
 {% include site-footer.html %}
