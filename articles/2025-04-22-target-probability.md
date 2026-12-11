@@ -137,7 +137,7 @@ This makes target-probability estimation a useful tool for both manual analysis 
 
 - 🌐 The full signal FAQ and an explanation of FMA methods: [Fuzzy Market Analytics](/FMA/)
 
-- ⚙️ The TKSBrokerAPI platform: [TKSBrokerAPI](/TKSBrokerAPI/)
+- ⚙️ The TKSBrokerAPI platform: [TKSBrokerAPI](/TKSBrokerAPI-Overview/)
 
 ## Further reading
 

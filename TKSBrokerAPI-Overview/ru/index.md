@@ -1,17 +1,18 @@
 ---
 layout: default
+permalink: /ru/TKSBrokerAPI-Overview/
 lang: ru
-alternate_en: /TKSBrokerAPI/en/
-alternate_ru: /TKSBrokerAPI/
+alternate_en: /TKSBrokerAPI-Overview/
+alternate_ru: /ru/TKSBrokerAPI-Overview/
 title: TKSBrokerAPI
 description: Платформа ⚙️ TKSBrokerAPI для упрощённой работы с брокером Т-Инвестиции через REST API и автоматизации сбора биржевой аналитики и торговых сценариев на Python.
 ---
 
 <header class="site-header">
-  <h1 class="site-title"><a href="/TKSBrokerAPI/">⚙️ TKSBrokerAPI</a></h1>
+  <h1 class="site-title"><a href="/ru/TKSBrokerAPI-Overview/">⚙️ TKSBrokerAPI</a></h1>
   <div class="site-actions">
     <nav class="language-switch" aria-label="Язык">
-      <a href="/TKSBrokerAPI/en/" lang="en">EN</a>
+      <a href="/TKSBrokerAPI-Overview/" lang="en">EN</a>
       <span class="active" aria-current="page">RU</span>
     </nav>
     <a class="brand-button" href="/ru/" aria-label="Назад на Fuzzy Technologies">
@@ -21,7 +22,7 @@ description: Платформа ⚙️ TKSBrokerAPI для упрощённой 
 </header>
 
 *By [Fuzzy Technologies](/ru/)*<br>
-<a href="/TKSBrokerAPI">
+<a href="/ru/TKSBrokerAPI-Overview/">
   <img src="/static/images/TKSBrokerAPI-Logo.png" alt="TKSBrokerAPI Logo">
 </a><br>
 <a href="https://t.me/TKSBrokerAPI/19"><i>Телеграм-канал разработчиков платформы: ➤ @TKSBrokerAPI</i></a><br><br>
@@ -37,29 +38,11 @@ TKSBrokerAPI легко встраивается в CI/CD, автоматизи�
 
 ### 📦 Как установить
 
-✅ Стабильная релизная версия в PyPI: [v1.6.268](https://pypi.org/project/tksbrokerapi/1.6.268/)
-
 ```shell
-pip install tksbrokerapi==1.6.268
+python -m pip install tksbrokerapi
 ```
 
-Или в [Docker Hub](https://hub.docker.com/repository/docker/tim55667757/tksbrokerapi/general):
-
-```shell
-docker pull tim55667757/tksbrokerapi:1.6.268
-```
-
-⚠️ Актуальная, с последними баг-фиксами, и наиболее оптимизированная dev-версия в PyPI: [v1.6.dev269](https://pypi.org/project/tksbrokerapi/1.6.dev269/)
-
-```shell
-pip install tksbrokerapi==1.6.dev269
-```
-
-В Docker Hub:
-
-```shell
-docker pull tim55667757/tksbrokerapi:1.6.dev269
-```
+Доступные версии перечислены на [PyPI](https://pypi.org/project/tksbrokerapi/), примечания к выпускам и инструкции для контейнера — в [GitHub Releases](https://github.com/Fuzzy-Technologies/TKSBrokerAPI/releases).
 
 🇷🇺 📚 Документация на русском:
 - Код на GitHub: [TKSBrokerAPI](https://github.com/Fuzzy-Technologies/TKSBrokerAPI/tree/develop)

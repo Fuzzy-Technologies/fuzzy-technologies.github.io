@@ -209,7 +209,7 @@ To close this story, we would like to say that developing a trading algorithm �
 
 - 🌐 The full signal FAQ and an explanation of FMA methods: [Fuzzy Market Analytics](/FMA/)
 
-- ⚙️ The TKSBrokerAPI platform: [TKSBrokerAPI](/TKSBrokerAPI/)
+- ⚙️ The TKSBrokerAPI platform: [TKSBrokerAPI](/TKSBrokerAPI-Overview/)
 
 ## Further reading on trading algorithm development
 

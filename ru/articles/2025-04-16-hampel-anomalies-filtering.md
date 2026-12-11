@@ -211,7 +211,7 @@ F:X\to\{\mathrm{True},\mathrm{False}\},\qquad F(x_i)=\begin{cases}\mathrm{True},
 
 - 🌐 Полный FAQ по сигналам и описание методик FMA: [Fuzzy Market Analytics](/ru/FMA/)
 
-- ⚙️ Платформа TKSBrokerAPI: [TKSBrokerAPI](/TKSBrokerAPI/)
+- ⚙️ Платформа TKSBrokerAPI: [TKSBrokerAPI](/ru/TKSBrokerAPI-Overview/)
 
 ## Дополнительные материалы к статье
 

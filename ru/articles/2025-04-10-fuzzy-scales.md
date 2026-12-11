@@ -131,7 +131,7 @@ source_url: https://teletype.in/@tgilmullin/fuzzy-scales
 
 - 🌐 Полный FAQ по сигналам и описание методик FMA: [Fuzzy Market Analytics](/ru/FMA/)
 
-- ⚙️ Платформа TKSBrokerAPI: [TKSBrokerAPI](/TKSBrokerAPI/)
+- ⚙️ Платформа TKSBrokerAPI: [TKSBrokerAPI](/ru/TKSBrokerAPI-Overview/)
 
 P. S. Если интересно, как применяются нечёткие шкалы в задачах кибербезопасности, посмотрите эти статьи:
 

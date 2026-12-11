@@ -1,18 +1,19 @@
 ---
 layout: default
+permalink: /TKSBrokerAPI-Overview/
 lang: en
 title: TKSBrokerAPI
 description: Open-source Python platform for T-Investments REST API, market-data collection, analytics and trading automation.
-alternate_en: /TKSBrokerAPI/en/
-alternate_ru: /TKSBrokerAPI/
+alternate_en: /TKSBrokerAPI-Overview/
+alternate_ru: /ru/TKSBrokerAPI-Overview/
 ---
 
 <header class="site-header">
-  <h1 class="site-title"><a href="/TKSBrokerAPI/en/">⚙️ TKSBrokerAPI</a></h1>
+  <h1 class="site-title"><a href="/TKSBrokerAPI-Overview/">⚙️ TKSBrokerAPI</a></h1>
   <div class="site-actions">
     <nav class="language-switch" aria-label="Language">
       <span class="active" aria-current="page">EN</span>
-      <a href="/TKSBrokerAPI/" lang="ru">RU</a>
+      <a href="/ru/TKSBrokerAPI-Overview/" lang="ru">RU</a>
     </nav>
     <a class="brand-button" href="/" aria-label="Back to Fuzzy Technologies">
       {% include brand-logo.html %}
@@ -22,7 +23,7 @@ alternate_ru: /TKSBrokerAPI/
 
 *By [Fuzzy Technologies](/)*
 
-<a href="/TKSBrokerAPI/en/">
+<a href="/TKSBrokerAPI-Overview/">
   <img src="/static/images/TKSBrokerAPI-Logo.png" alt="TKSBrokerAPI Logo">
 </a>
 
@@ -36,27 +37,11 @@ TKSBrokerAPI can be used from the command line or imported as a Python module. I
 
 ### 📦 Installation
 
-Stable PyPI release:
-
 ```shell
-pip install tksbrokerapi==1.6.268
+python -m pip install tksbrokerapi
 ```
 
-Docker:
-
-```shell
-docker pull tim55667757/tksbrokerapi:1.6.268
-```
-
-Current development build:
-
-```shell
-pip install tksbrokerapi==1.6.dev269
-```
-
-```shell
-docker pull tim55667757/tksbrokerapi:1.6.dev269
-```
+See [PyPI](https://pypi.org/project/tksbrokerapi/) for available versions and [GitHub Releases](https://github.com/Fuzzy-Technologies/TKSBrokerAPI/releases) for release notes and container instructions.
 
 ### 📚 Documentation
 

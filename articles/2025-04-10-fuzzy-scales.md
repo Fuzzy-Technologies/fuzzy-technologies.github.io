@@ -131,7 +131,7 @@ Fuzzy scales therefore offer a way to teach a system to reason approximately, as
 
 - 🌐 The full signal FAQ and an explanation of FMA methods: [Fuzzy Market Analytics](/FMA/)
 
-- ⚙️ The TKSBrokerAPI platform: [TKSBrokerAPI](/TKSBrokerAPI/)
+- ⚙️ The TKSBrokerAPI platform: [TKSBrokerAPI](/TKSBrokerAPI-Overview/)
 
 P. S. If you would like to see how fuzzy scales are applied in cybersecurity, take a look at these articles:
 
