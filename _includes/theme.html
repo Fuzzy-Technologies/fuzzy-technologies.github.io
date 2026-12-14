@@ -1,0 +1,40 @@
+<script>
+  (() => {
+    const key = 'ft.theme.v1';
+    const root = document.documentElement;
+    const tint = document.querySelector('meta[name="theme-color"]');
+    let button;
+
+    function apply(light) {
+      root.dataset.theme = light ? 'light' : 'dark';
+      tint.content = light ? '#f4f8fc' : '#0d0d0d';
+      if (!button) return;
+      button.textContent = light ? '☾' : '☀';
+      button.title = root.lang === 'ru'
+        ? (light ? 'Тёмная тема' : 'Светлая тема')
+        : (light ? 'Dark theme' : 'Light theme');
+      button.setAttribute('aria-label', button.title);
+    }
+
+    // Apply the saved palette before the stylesheet and first paint.
+    let light = false;
+    try { light = localStorage.getItem(key) === 'light'; } catch { /* Storage is optional. */ }
+    apply(light);
+
+    document.addEventListener('DOMContentLoaded', () => {
+      const actions = document.querySelector('.site-header .site-actions');
+      if (!actions) return;
+      button = document.createElement('button');
+      button.type = 'button';
+      button.id = 'theme';
+      apply(root.dataset.theme === 'light');
+      button.addEventListener('click', () => {
+        apply(root.dataset.theme !== 'light');
+        try { localStorage.setItem(key, root.dataset.theme); } catch { /* Keep this page usable. */ }
+      });
+      const languages = actions.querySelector('.language-switch');
+      if (languages) languages.append(button);
+      else actions.prepend(button);
+    });
+  })();
+</script>

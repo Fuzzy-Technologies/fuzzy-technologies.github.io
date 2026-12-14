@@ -211,7 +211,8 @@ blockquote {
 }
 
 .language-switch a,
-.language-switch span {
+.language-switch span,
+#theme {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -221,6 +222,28 @@ blockquote {
   border: 1px solid var(--border-soft);
   border-radius: 5px;
   text-align: center;
+}
+
+#theme {
+  padding: 0;
+  color: var(--pink);
+  background: var(--panel);
+  border-color: currentColor;
+  font-family: inherit;
+  font-size: 1.3rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
+#theme:hover {
+  color: var(--pink-hot);
+  box-shadow: 0 0 14px #ff5bd822;
+}
+
+#theme:focus-visible {
+  outline: 2px solid var(--cyan);
+  outline-offset: 3px;
 }
 
 .language-switch .active {
@@ -1060,7 +1083,8 @@ td img {
   }
 
   .language-switch a,
-  .language-switch span {
+  .language-switch span,
+  #theme {
     height: 38px;
   }
 
@@ -1113,6 +1137,11 @@ td img {
   td img { margin-bottom: 1rem; }
 
   .motto-line { text-align: left; }
+}
+
+@media (max-width: 360px) {
+  .site-actions { gap: .4rem; }
+  .brand-button { min-width: 0; }
 }
 
 /* Reduced motion */
@@ -1260,3 +1289,57 @@ td img {
   .store-card { grid-template-columns: minmax(0, 1fr); gap: 1.3rem; }
   .store-gallery { width: min(100%, 65vw, 288px); margin: auto; }
 }
+
+/* The Academy daylight palette, scoped to this site's components. */
+html[data-theme="light"] {
+  color-scheme: light;
+  --bg: #f4f8fc;
+  --bg-soft: #eef3f8;
+  --panel: #fff;
+  --panel-strong: #e8f4fa;
+  --text: #263f53;
+  --text-strong: #0d273b;
+  --muted: #526c80;
+  --cyan: #005e83;
+  --pink: #a01670;
+  --pink-hot: #85145f;
+  --green: #007145;
+  --border: #8bb5c7;
+  --border-soft: #c8dce6;
+}
+
+[data-theme="light"] body {
+  background: linear-gradient(130deg, #f6fbff, #fff 60%, #fbf8ff);
+  animation: none;
+}
+
+[data-theme="light"] :is(h1, h2, h3, a) { text-shadow: none; }
+[data-theme="light"] .language-switch .active { border-color: var(--cyan); background: #dceffc; }
+[data-theme="light"] :is(.brand-button, .team-banner-tooltip) {
+  background: var(--panel);
+  border-color: var(--border);
+}
+[data-theme="light"] :is(.project-card, .direction-card) {
+  background: var(--panel);
+  box-shadow: 0 6px 20px #192b461a;
+}
+[data-theme="light"] .project-card.featured { border-color: var(--pink); }
+[data-theme="light"] :is(.project-card, .direction-card, .brand-button):hover {
+  border-color: var(--cyan);
+  box-shadow: 0 6px 20px #005e8326;
+}
+[data-theme="light"] :is(.button-neon, .project-links a) {
+  background: var(--panel);
+  border-color: currentColor;
+}
+[data-theme="light"] :is(.digital-media-frame, .store-gallery img, .article-content img, .team-banner, .article-preview-image, .fuzzy-avatar) {
+  border-color: var(--border);
+  box-shadow: 0 6px 20px #192b461a;
+  animation: none;
+}
+[data-theme="light"] .digital-glitch-surface img { box-shadow: none; }
+[data-theme="light"] .article-lightbox__close { color: white; }
+[data-theme="light"] :is(pre, details, th) { background: #e8f1f7 !important; }
+[data-theme="light"] th { border-color: var(--border) !important; }
+[data-theme="light"] code { color: var(--green) !important; }
+[data-theme="light"] blockquote { background: #fff3fa; }
