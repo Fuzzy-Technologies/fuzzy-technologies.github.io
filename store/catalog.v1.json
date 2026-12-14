@@ -1,0 +1,578 @@
+{
+  "schema_version": 1,
+  "version": "1.0.0",
+  "shop": {
+    "url": "https://web.tribute.tg/l/w6",
+    "label": {
+      "ru": "Наш магазин в Telegram",
+      "en": "Our Telegram shop"
+    }
+  },
+  "items": [
+    {
+      "id": "algebra",
+      "category": "books",
+      "order": 10,
+      "kind": {
+        "ru": "Алгебра",
+        "en": "Algebra"
+      },
+      "title": {
+        "ru": "Библия математика",
+        "en": "Mathematician’s Bible"
+      },
+      "subtitle": {
+        "ru": "Основы высшей и линейной алгебры",
+        "en": "Foundations of higher and linear algebra"
+      },
+      "author": {
+        "ru": "Мансур Гильмуллин",
+        "en": "Mansur Gilmullin"
+      },
+      "description": {
+        "ru": "От первых алгебраических понятий — к теории чисел, многочленам и линейной алгебре. Разделы можно изучать по отдельности, а знакомые идеи встречаются снова в новых задачах. Книга для студентов, преподавателей, инженеров и всех, кому нужен прочный математический фундамент.",
+        "en": "From introductory algebra to number theory, polynomials and linear algebra. Chapters can be studied separately, with familiar ideas returning in new problems. For students, teachers, engineers and readers building a solid mathematical foundation."
+      },
+      "cover": {
+        "url": "https://storage.yandexcloud.kz/history-math-media-kz/originals/297db2e2183b76ad52903079c0e6585eab87377a851c8fa4704f8b3a9363ba6d/algebra-cover.png",
+        "width": 1457,
+        "height": 2048,
+        "bytes": 1930433,
+        "previews": [
+          {
+            "url": "https://storage.yandexcloud.kz/history-math-media-kz/previews/79b41aebe19e6f7e2a497ddddebf4e8cf77363d16ae1ef099bd79e97796c6a04/algebra-cover.png-480.webp",
+            "width": 480
+          },
+          {
+            "url": "https://storage.yandexcloud.kz/history-math-media-kz/previews/f76af4dcbacf33e275d5769221f31ba1ec59ce98549afa69bbb44805b075e58e/algebra-cover.png-960.webp",
+            "width": 960
+          },
+          {
+            "url": "https://storage.yandexcloud.kz/history-math-media-kz/previews/35845c9e9bd52b159b9fe1f29ce1d307d75cc830aefaf080771534d067bfdfc6/algebra-cover.png-1440.webp",
+            "width": 1440
+          }
+        ]
+      },
+      "gallery": [
+        {
+          "caption": {
+            "ru": "Подарочный тираж",
+            "en": "Gift edition"
+          },
+          "url": "https://storage.yandexcloud.kz/history-math-media-kz/originals/9e661e95347e25708b608f7c195b46754b5f2d07416a761b967446017fc6c7bf/algebra-gift.jpg",
+          "width": 1653,
+          "height": 2048,
+          "bytes": 1363129,
+          "previews": [
+            {
+              "url": "https://storage.yandexcloud.kz/history-math-media-kz/previews/26a935acb10ef96fc93d2296be4d26d69704eeda258965fe5405249ade5f9177/algebra-gift.jpg-480.webp",
+              "width": 480
+            },
+            {
+              "url": "https://storage.yandexcloud.kz/history-math-media-kz/previews/468fe5b1e00c0653404e4dbd3848c22f9137182dfe32415028232dc966c7a8f6/algebra-gift.jpg-960.webp",
+              "width": 960
+            },
+            {
+              "url": "https://storage.yandexcloud.kz/history-math-media-kz/previews/fbabf5fd02249707cd367fafe23b0e57086ef2d81cced8dfaa5f4ca6afede681/algebra-gift.jpg-1440.webp",
+              "width": 1440
+            }
+          ]
+        },
+        {
+          "caption": {
+            "ru": "Мягкая обложка",
+            "en": "Paperback"
+          },
+          "url": "https://storage.yandexcloud.kz/history-math-media-kz/originals/6b1a7e48de3bedc61777916c780e825f3a05f25dc3148370e52539ecba5525db/algebra-paperback.jpg",
+          "width": 1808,
+          "height": 1808,
+          "bytes": 951302,
+          "previews": [
+            {
+              "url": "https://storage.yandexcloud.kz/history-math-media-kz/previews/80dfb5877d1b68f0db7cf92e65ba1998665241abcb7521523a9535c77f5643dd/algebra-paperback.jpg-480.webp",
+              "width": 480
+            },
+            {
+              "url": "https://storage.yandexcloud.kz/history-math-media-kz/previews/ae6e3b0afbcbaa434a0247e80f8e1d5d49c1ec86d211f796a339222b9762d122/algebra-paperback.jpg-960.webp",
+              "width": 960
+            },
+            {
+              "url": "https://storage.yandexcloud.kz/history-math-media-kz/previews/bf321f0251cfbf860f36e7585bed800e6b268f2fbc3f1266e75aa48c11b134d4/algebra-paperback.jpg-1440.webp",
+              "width": 1440
+            }
+          ]
+        }
+      ],
+      "formats": [
+        {
+          "id": "ebook",
+          "order": 10,
+          "title": {
+            "ru": "Электронная книга · PDF",
+            "en": "Ebook · PDF"
+          },
+          "enabled": true,
+          "links": [
+            {
+              "channel": "tribute",
+              "order": 10,
+              "enabled": true,
+              "url": "https://web.tribute.tg/p/byD",
+              "label": {
+                "ru": "PDF в нашем магазине",
+                "en": "PDF in our shop"
+              }
+            },
+            {
+              "channel": "ridero",
+              "order": 20,
+              "enabled": true,
+              "url": "https://ridero.ru/books/bibliya_matematika/",
+              "label": {
+                "ru": "PDF на Ridero",
+                "en": "PDF on Ridero"
+              }
+            }
+          ],
+          "direct": {
+            "offer_id": "algebra-ebook",
+            "enabled": false,
+            "fulfillment": "protected-download"
+          }
+        },
+        {
+          "id": "paperback",
+          "order": 20,
+          "title": {
+            "ru": "Бумажная книга",
+            "en": "Printed book"
+          },
+          "enabled": true,
+          "links": [
+            {
+              "channel": "ridero",
+              "order": 10,
+              "enabled": true,
+              "url": "https://ridero.ru/books/bibliya_matematika/",
+              "label": {
+                "ru": "Бумажная книга на Ridero",
+                "en": "Printed book on Ridero"
+              }
+            }
+          ],
+          "direct": {
+            "offer_id": "algebra-paperback",
+            "enabled": false,
+            "fulfillment": "shipping"
+          }
+        },
+        {
+          "id": "gift",
+          "order": 30,
+          "title": {
+            "ru": "Подарочное издание",
+            "en": "Gift edition"
+          },
+          "enabled": true,
+          "note": {
+            "ru": "Ограниченный тираж. Наличие можно уточнить в объявлении или в нашем магазине.",
+            "en": "Limited print run. Check availability in the listing or our shop."
+          },
+          "links": [
+            {
+              "channel": "avito",
+              "order": 10,
+              "enabled": true,
+              "url": "https://www.avito.ru/moskva/knigi_i_zhurnaly/kniga_bibliya_matematika_ot_mansura_gilmullina_8302534325",
+              "label": {
+                "ru": "Подарочная книга на Авито",
+                "en": "Gift edition on Avito"
+              }
+            },
+            {
+              "channel": "telegram",
+              "order": 20,
+              "enabled": true,
+              "url": "https://t.me/tribute/app?startapp=hbuz",
+              "label": {
+                "ru": "Подарочная книга в Telegram",
+                "en": "Gift edition in Telegram"
+              }
+            }
+          ],
+          "direct": {
+            "offer_id": "algebra-gift",
+            "enabled": false,
+            "fulfillment": "shipping"
+          }
+        }
+      ]
+    },
+    {
+      "id": "history",
+      "category": "books",
+      "order": 20,
+      "kind": {
+        "ru": "История математики",
+        "en": "History of mathematics"
+      },
+      "title": {
+        "ru": "История математики",
+        "en": "History of Mathematics"
+      },
+      "subtitle": {
+        "ru": "Учебное пособие",
+        "en": "Study guide"
+      },
+      "author": {
+        "ru": "Мансур Гильмуллин",
+        "en": "Mansur Gilmullin"
+      },
+      "description": {
+        "ru": "Как возникали математические идеи и какое место они занимали в жизни людей? Проследим историю математики как часть мировой культуры: от эпохи к эпохе, возвращаясь к важным открытиям и рассматривая их с разных сторон.",
+        "en": "How did mathematical ideas emerge, and what place did they hold in people’s lives? This guide follows mathematics through world history, returning to important discoveries to examine them from different perspectives."
+      },
+      "cover": {
+        "url": "https://storage.yandexcloud.kz/history-math-media-kz/originals/979bfef7786c2c5d60a2771d13edd87f4460c4717ddd01abdf368b4a658126fd/history-cover.png",
+        "width": 1449,
+        "height": 2048,
+        "bytes": 4340055,
+        "previews": [
+          {
+            "url": "https://storage.yandexcloud.kz/history-math-media-kz/previews/47165b658ae3351546c23e1c92c71d3ca169b9bbe58aad83b64df90320335353/history-cover.png-480.webp",
+            "width": 480
+          },
+          {
+            "url": "https://storage.yandexcloud.kz/history-math-media-kz/previews/99f2603102b49944c2caa8a98156d71f6cbd00ff67de360fcf1dfd6fb46cd3e9/history-cover.png-960.webp",
+            "width": 960
+          },
+          {
+            "url": "https://storage.yandexcloud.kz/history-math-media-kz/previews/66e010aa3f68352ca4230c1cab8a18dc78ec1c5b132f48a7cfb64cee4d761492/history-cover.png-1440.webp",
+            "width": 1440
+          }
+        ]
+      },
+      "formats": [
+        {
+          "id": "ebook",
+          "order": 10,
+          "title": {
+            "ru": "Электронная книга · PDF",
+            "en": "Ebook · PDF"
+          },
+          "enabled": true,
+          "links": [
+            {
+              "channel": "tribute",
+              "order": 10,
+              "enabled": true,
+              "url": "https://web.tribute.tg/p/bv1",
+              "label": {
+                "ru": "PDF в нашем магазине",
+                "en": "PDF in our shop"
+              }
+            }
+          ],
+          "direct": {
+            "offer_id": "history-ebook",
+            "enabled": false,
+            "fulfillment": "protected-download"
+          }
+        },
+        {
+          "id": "paperback",
+          "order": 20,
+          "title": {
+            "ru": "Бумажная книга",
+            "en": "Printed book"
+          },
+          "enabled": true,
+          "links": [
+            {
+              "channel": "ridero",
+              "order": 10,
+              "enabled": true,
+              "url": "https://ridero.ru/books/istoriya_matematiki/",
+              "label": {
+                "ru": "Бумажная книга на Ridero",
+                "en": "Printed book on Ridero"
+              }
+            }
+          ],
+          "direct": {
+            "offer_id": "history-paperback",
+            "enabled": false,
+            "fulfillment": "shipping"
+          }
+        }
+      ]
+    },
+    {
+      "id": "equations",
+      "category": "books",
+      "order": 30,
+      "kind": {
+        "ru": "Спецкурс",
+        "en": "Special course"
+      },
+      "title": {
+        "ru": "Методы решения уравнений в примерах",
+        "en": "Methods for Solving Equations: Worked Examples"
+      },
+      "subtitle": {
+        "ru": "Учебно-методическое пособие",
+        "en": "Teaching and study guide"
+      },
+      "author": {
+        "ru": "Мансур Гильмуллин",
+        "en": "Mansur Gilmullin"
+      },
+      "description": {
+        "ru": "Уравнения высших степеней, уравнения в целых числах и нестандартные задачи — с методами решения и примерами. Пособие пригодится старшеклассникам и студентам, а учителям поможет готовить занятия математического кружка, элективного курса или олимпиадной подготовки.",
+        "en": "Higher-degree equations, equations in integers and less familiar problems, with methods and worked examples. For school leavers and mathematics students; teachers can use it when preparing elective courses, mathematics clubs and olympiad sessions."
+      },
+      "cover": {
+        "url": "https://storage.yandexcloud.kz/history-math-media-kz/originals/fc1b6a5158537b6ac6d1663ed101591bb61e8bf1e1536e03519f799fe1ad002b/equations-cover.png",
+        "width": 1449,
+        "height": 2048,
+        "bytes": 1048859,
+        "previews": [
+          {
+            "url": "https://storage.yandexcloud.kz/history-math-media-kz/previews/dd3efce6aec011ffb5184631c1e74f107ab120e7437461331fbf861726737244/equations-cover.png-480.webp",
+            "width": 480
+          },
+          {
+            "url": "https://storage.yandexcloud.kz/history-math-media-kz/previews/fc9b334d5291db5503f28719dae0d3d1eae2fabf104b037513f8252138f268bd/equations-cover.png-960.webp",
+            "width": 960
+          },
+          {
+            "url": "https://storage.yandexcloud.kz/history-math-media-kz/previews/e3cfaa208264a12d2cb7933566bc8d73e8b6f43953cbb8187f3c4a0d45707eca/equations-cover.png-1440.webp",
+            "width": 1440
+          }
+        ]
+      },
+      "formats": [
+        {
+          "id": "ebook",
+          "order": 10,
+          "title": {
+            "ru": "Электронная книга · PDF",
+            "en": "Ebook · PDF"
+          },
+          "enabled": true,
+          "links": [
+            {
+              "channel": "tribute",
+              "order": 10,
+              "enabled": true,
+              "url": "https://web.tribute.tg/p/byM",
+              "label": {
+                "ru": "PDF в нашем магазине",
+                "en": "PDF in our shop"
+              }
+            }
+          ],
+          "direct": {
+            "offer_id": "equations-ebook",
+            "enabled": false,
+            "fulfillment": "protected-download"
+          }
+        },
+        {
+          "id": "paperback",
+          "order": 20,
+          "title": {
+            "ru": "Бумажная книга",
+            "en": "Printed book"
+          },
+          "enabled": true,
+          "links": [
+            {
+              "channel": "ridero",
+              "order": 10,
+              "enabled": true,
+              "url": "https://ridero.ru/books/metody_resheniya_uravnenii_v_primerakh/",
+              "label": {
+                "ru": "Бумажная книга на Ridero",
+                "en": "Printed book on Ridero"
+              }
+            }
+          ],
+          "direct": {
+            "offer_id": "equations-paperback",
+            "enabled": false,
+            "fulfillment": "shipping"
+          }
+        }
+      ]
+    },
+    {
+      "id": "calendar-2026",
+      "category": "calendars",
+      "order": 40,
+      "kind": {
+        "ru": "Календарь",
+        "en": "Calendar"
+      },
+      "title": {
+        "ru": "Математика с Мансур-абый · 2026",
+        "en": "Mathematics with Mansur · 2026"
+      },
+      "subtitle": {
+        "ru": "Историко-математический календарь",
+        "en": "Calendar of mathematical history"
+      },
+      "author": {
+        "ru": "Мансур Гильмуллин",
+        "en": "Mansur Gilmullin"
+      },
+      "description": {
+        "ru": "Историко-математический календарь на 2026 год в электронном виде. Его можно приобрести в нашем Telegram-магазине.",
+        "en": "A calendar of mathematical history for 2026, available as a PDF from our Telegram shop."
+      },
+      "cover": {
+        "url": "https://storage.yandexcloud.kz/history-math-media-kz/originals/d731bd2a29bbded2ce242830d55cbdd0c89bd2e005b1ccd8c4b545d464e782e7/calendar-2026.jpg",
+        "width": 715,
+        "height": 1011,
+        "bytes": 219291,
+        "previews": [
+          {
+            "url": "https://storage.yandexcloud.kz/history-math-media-kz/previews/244de99e22890bf443d8183805d4868d2bbafb6d25f49642960fece818059c29/calendar-2026.jpg-480.webp",
+            "width": 480
+          },
+          {
+            "url": "https://storage.yandexcloud.kz/history-math-media-kz/previews/fb71fd97731279376b7becdb7b95f4e2bfa180b67537aace81f7fb78c95b10cb/calendar-2026.jpg-715.webp",
+            "width": 715
+          }
+        ]
+      },
+      "formats": [
+        {
+          "id": "ebook",
+          "order": 10,
+          "title": {
+            "ru": "Электронное издание · PDF",
+            "en": "Digital edition · PDF"
+          },
+          "enabled": true,
+          "links": [
+            {
+              "channel": "tribute",
+              "order": 10,
+              "enabled": true,
+              "url": "https://web.tribute.tg/p/zvp",
+              "label": {
+                "ru": "Календарь в нашем магазине",
+                "en": "Calendar in our shop"
+              }
+            }
+          ],
+          "direct": {
+            "offer_id": "calendar-2026-ebook",
+            "enabled": false,
+            "fulfillment": "protected-download"
+          }
+        }
+      ]
+    },
+    {
+      "id": "road-of-life",
+      "category": "books",
+      "order": 50,
+      "kind": {
+        "ru": "Поэзия",
+        "en": "Poetry"
+      },
+      "title": {
+        "ru": "Дорога жизни",
+        "en": "The Road of Life"
+      },
+      "subtitle": {
+        "ru": "Стихи",
+        "en": "Poems"
+      },
+      "author": {
+        "ru": "Татьяна Новоженина",
+        "en": "Tatyana Novozhenina"
+      },
+      "description": {
+        "ru": "Стихи Татьяны Новожениной — о счастливых и грустных мгновениях жизни. Сборник сохранившихся стихов из авторского архива, изданный в память о поэте.",
+        "en": "Tatyana Novozhenina’s poems capture the happy and sorrowful moments of life. A collection of surviving poems from her archive, published in her memory."
+      },
+      "cover": {
+        "url": "https://storage.yandexcloud.kz/history-math-media-kz/originals/498b71373bd11f5a80688b9cb0d759ba2d07b1a1808221379759efad02cb9c84/road-of-life.jpg",
+        "width": 1339,
+        "height": 1920,
+        "bytes": 425143,
+        "previews": [
+          {
+            "url": "https://storage.yandexcloud.kz/history-math-media-kz/previews/66a80aef735655463a9188900a54b1902f92c263ef3f4399038b8b7da42906e4/road-of-life.jpg-480.webp",
+            "width": 480
+          },
+          {
+            "url": "https://storage.yandexcloud.kz/history-math-media-kz/previews/4271e8ebfa2bdf654912bc5324d070a77435ca03d06523388c5a0fdfbe115490/road-of-life.jpg-960.webp",
+            "width": 960
+          },
+          {
+            "url": "https://storage.yandexcloud.kz/history-math-media-kz/previews/1407022c26adc11462f58897cafc24ad7797a176c7aa06bc794dd9ef298f881f/road-of-life.jpg-1339.webp",
+            "width": 1339
+          }
+        ]
+      },
+      "formats": [
+        {
+          "id": "ebook",
+          "order": 10,
+          "title": {
+            "ru": "Электронная книга · PDF",
+            "en": "Ebook · PDF"
+          },
+          "enabled": true,
+          "links": [
+            {
+              "channel": "tribute",
+              "order": 10,
+              "enabled": true,
+              "url": "https://web.tribute.tg/p/byU",
+              "label": {
+                "ru": "PDF в нашем магазине",
+                "en": "PDF in our shop"
+              }
+            }
+          ],
+          "direct": {
+            "offer_id": "road-of-life-ebook",
+            "enabled": false,
+            "fulfillment": "protected-download"
+          }
+        },
+        {
+          "id": "paperback",
+          "order": 20,
+          "title": {
+            "ru": "Бумажная книга",
+            "en": "Printed book"
+          },
+          "enabled": true,
+          "links": [
+            {
+              "channel": "ridero",
+              "order": 10,
+              "enabled": true,
+              "url": "https://ridero.ru/books/doroga_zhizni_3/",
+              "label": {
+                "ru": "Бумажная книга на Ridero",
+                "en": "Printed book on Ridero"
+              }
+            }
+          ],
+          "direct": {
+            "offer_id": "road-of-life-paperback",
+            "enabled": false,
+            "fulfillment": "shipping"
+          }
+        }
+      ]
+    }
+  ]
+}

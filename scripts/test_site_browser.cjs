@@ -110,6 +110,28 @@ const output = process.env.SITE_BROWSER_OUTPUT || '_browser-test-results';
     results.push({ name: 'internal-English-navigation', status: 'passed' });
   } finally { await session.context.close(); }
 
+  for (const prefix of ['/', '/ru/']) {
+    const shop = await setup({ width: prefix === '/' ? 1440 : 390, saved: 'en' });
+    try {
+      const { page } = shop;
+      await page.goto(origin + prefix, { waitUntil: 'domcontentloaded' });
+      await page.locator('.hero-actions a[href="' + prefix + 'store/"]').click();
+      await page.locator('.store-card').first().waitFor();
+      const catalog = await (await page.request.get(origin + '/store/catalog.v1.json')).json();
+      const language = prefix === '/' ? 'en' : 'ru';
+      const order = (a, b) => a.order - b.order;
+      const expected = catalog.items.filter(i => ['books', 'calendars'].includes(i.category)).sort(order)
+        .flatMap(i => i.formats.filter(f => f.enabled).sort(order)
+          .flatMap(f => f.links.filter(l => l.enabled).sort(order).map(l => [l.label[language], l.url])));
+      assert.ok(expected.length);
+      assert.deepEqual(await page.locator('.store-format a').evaluateAll(as => as.map(a => [a.textContent, a.href])), expected);
+      assert.equal(await page.locator('#store-link').getAttribute('href'), catalog.shop.url);
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+      assert.deepEqual(shop.errors, []);
+      results.push({ name: 'store-' + language, status: 'passed' });
+    } finally { await shop.context.close(); }
+  }
+
   const noScript = await browser.newContext({ javaScriptEnabled: false });
   const page = await noScript.newPage();
   await page.goto(origin + '/articles/', { waitUntil: 'domcontentloaded' });

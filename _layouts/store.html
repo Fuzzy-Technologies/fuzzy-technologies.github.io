@@ -1,0 +1,36 @@
+---
+layout: default
+---
+{% assign home_url = "/" %}
+{% if page.lang == "ru" %}{% assign home_url = "/ru/" %}{% endif %}
+<header class="site-header">
+  <h1 class="site-title"><a href="{{ home_url }}"><img class="site-mark" src="/static/images/FTech-mark-mini.svg" alt="" aria-hidden="true" />{% include brand-name.html show_registration=false %}</a></h1>
+  <div class="site-actions">
+    <nav class="language-switch" aria-label="Language">
+      {% if page.lang == "en" %}
+        <span class="active" aria-current="page">EN</span>
+      {% else %}
+        <a href="{{ page.alternate_en }}" lang="en">EN</a>
+      {% endif %}
+      {% if page.lang == "ru" %}
+        <span class="active" aria-current="page">RU</span>
+      {% else %}
+        <a href="{{ page.alternate_ru }}" lang="ru">RU</a>
+      {% endif %}
+    </nav>
+
+    <a class="brand-button" href="{{ home_url }}" aria-label="Fuzzy Technologies home">
+      {% include brand-logo.html %}
+    </a>
+  </div>
+</header>
+<section class="store-heading">
+  <h1>{{ page.heading }}</h1>
+  <a id="store-link" hidden></a>
+</section>
+<div id="store" data-categories="books calendars" data-ids="" aria-live="polite">
+  <p>{% if page.lang == "ru" %}Загрузка каталога…{% else %}Loading the catalog…{% endif %}</p>
+</div>
+<noscript>{% if page.lang == "ru" %}Включите JavaScript для просмотра каталога.{% else %}Enable JavaScript to view the catalog.{% endif %}</noscript>
+<script type="module" src="/static/store.js"></script>
+{% include site-footer.html %}
