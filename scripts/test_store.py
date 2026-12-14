@@ -23,6 +23,8 @@ def validate(data):
 
     unique(data["items"], "id")
     unique(data["items"], "order")
+    if not any(item.get("sale_status", "active") == "active" for item in data["items"]):
+        raise ValueError("No active products")
     direct = []
     for item in data["items"]:
         for asset in [item["cover"], *item.get("gallery", [])]:
@@ -36,11 +38,12 @@ def validate(data):
         formats = item["formats"]
         unique(formats, "id")
         unique(formats, "order")
-        if not any(fmt["enabled"] for fmt in formats):
+        active = item.get("sale_status", "active") == "active"
+        if active and not any(fmt["enabled"] for fmt in formats):
             raise ValueError(f"No available formats for {item['id']}")
         for fmt in formats:
             unique(fmt["links"], "order")
-            if fmt["enabled"] and not any(link["enabled"] for link in fmt["links"]):
+            if active and fmt["enabled"] and not any(link["enabled"] for link in fmt["links"]):
                 raise ValueError(f"No active links for {item['id']}/{fmt['id']}")
             if "direct" in fmt:
                 direct.append(fmt["direct"])
@@ -55,6 +58,8 @@ class StoreContract(unittest.TestCase):
         for mutate in [
             lambda c: c.update(items=[]),
             lambda c: c.update(schema_version=2),
+            lambda c: c["items"][0].update(sale_status="typo"),
+            lambda c: [item.update(sale_status="withdrawn") for item in c["items"]],
             lambda c: c["items"].append(c["items"][0]),
             lambda c: c["items"][0]["title"].pop("ru"),
             lambda c: c["items"][0]["cover"]["previews"][0].update(width=1),

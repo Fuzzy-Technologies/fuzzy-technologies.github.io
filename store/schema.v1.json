@@ -319,6 +319,12 @@
           "type": "string",
           "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
         },
+        "sale_status": {
+          "type": "string",
+          "enum": ["active", "withdrawn"],
+          "default": "active",
+          "description": "Withdrawn products stay in the catalog and are excluded from all storefronts."
+        },
         "category": {
           "type": "string",
           "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"

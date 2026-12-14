@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "1.0.0",
+  "version": "1.1.0",
   "shop": {
     "url": "https://web.tribute.tg/l/w6",
     "label": {
@@ -408,6 +408,7 @@
     },
     {
       "id": "calendar-2026",
+      "sale_status": "withdrawn",
       "category": "calendars",
       "order": 40,
       "kind": {

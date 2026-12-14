@@ -595,6 +595,14 @@ body::before {
 
 .hero-actions { margin-top: 1rem; }
 
+button.button-neon {
+  font-family: inherit;
+  font-size: inherit;
+  line-height: inherit;
+  color: var(--pink);
+  cursor: pointer;
+}
+
 .button-neon,
 .project-links a {
   display: inline-block;
@@ -608,6 +616,7 @@ body::before {
 
 .button-neon:hover,
 .project-links a:hover {
+  color: var(--pink-hot);
   border-color: #ff7ae4aa;
   box-shadow: 0 0 14px #ff5bd82b, inset 0 1px 0 #ffffff0a;
 }

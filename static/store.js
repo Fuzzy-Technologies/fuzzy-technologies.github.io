@@ -67,13 +67,15 @@ function card(item) {
 }
 
 async function showStore() {
-  const response = await fetch('/store/catalog.v1.json', {signal: AbortSignal.timeout(15000)});
+  const response = await fetch('/store/catalog.v1.json', {cache: 'no-cache', signal: AbortSignal.timeout(15000)});
   if (!response.ok) throw Error('Catalog HTTP ' + response.status);
   const catalog = await response.json();
   if (catalog.schema_version !== 1) throw Error('Unsupported catalog version');
   const categories = root.dataset.categories.split(/\s+/);
   const ids = root.dataset.ids.split(/\s+/);
-  const cards = catalog.items.filter(i => categories.includes(i.category) || ids.includes(i.id));
+  const cards = catalog.items.filter(i =>
+    (i.sale_status === undefined || i.sale_status === 'active') &&
+    (categories.includes(i.category) || ids.includes(i.id)));
   if (!cards.length) throw Error('Empty catalog selection');
   const content = cards.sort(byOrder).map(card);
   const shop = external(document.querySelector('#store-link'), catalog.shop.url);

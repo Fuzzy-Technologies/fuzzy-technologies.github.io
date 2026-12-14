@@ -20,6 +20,18 @@ including the gallery, shop link, original URLs and responsive previews.
 4. Give consumers the **merged commit SHA**. Each consumer independently upgrades
    its lock through a PR. Restore a previous lock to roll back one consumer.
 
+## Taking a product off sale
+
+Set the item field `"sale_status": "withdrawn"` and increment the catalog version.
+Keep the ID, images, format settings and seller URLs. Withdrawal overrides every
+category or explicit product selection, including in the journal and Academy.
+An omitted field means `active` for compatibility with the first catalog. To
+restore a product, set `"sale_status": "active"` and check its sellers.
+Update each pinned consumer after merging. Direct seller pages and previously
+published copies of the public JSON remain accessible. This flag controls
+storefront visibility only. To stop orders at a seller, change its listing
+separately. For a single format or seller, use its existing `enabled` switch.
+
 ## Rendering
 
 The company Pages site reads its own /store/catalog.v1.json. The two shop routes
