@@ -33,7 +33,7 @@ alternate_ru: /ru/
       <p class="brand-signature">— powered by math &amp; fuzzy logic</p>
       <div class="hero-actions">
         <a class="button-neon" href="/ru/articles/">Статьи</a>
-        <a class="button-neon" href="/ru/store/">Наш магазин</a>
+        <a class="button-neon" href="/ru/store/">Магазин</a>
         <a class="button-neon" href="https://github.com/Fuzzy-Technologies">GitHub</a>
         <a class="button-neon" href="https://t.me/fuzzy_technologies">Связаться</a>
       </div>
