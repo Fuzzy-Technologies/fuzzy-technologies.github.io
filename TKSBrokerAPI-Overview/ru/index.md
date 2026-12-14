@@ -23,7 +23,7 @@ description: CLI и библиотека Python для REST API Т-Инвест�
 
 *By [Fuzzy Technologies](/ru/)*<br>
 <a href="/ru/TKSBrokerAPI-Overview/">
-  <img src="/static/images/TKSBrokerAPI-Logo.png" alt="TKSBrokerAPI Logo">
+  <img src="/static/images/TKSBrokerAPI-Logo-neon.png" alt="TKSBrokerAPI Logo">
 </a><br>
 <a href="https://web.telegram.org/k/#@FuzzyMarketAnalytics"><i>Новости платформы публикуются в Telegram-канале Fuzzy Market Analytics.</i></a><br><br>
 

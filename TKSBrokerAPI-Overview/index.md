@@ -24,7 +24,7 @@ alternate_ru: /ru/TKSBrokerAPI-Overview/
 *By [Fuzzy Technologies](/)*
 
 <a href="/TKSBrokerAPI-Overview/">
-  <img src="/static/images/TKSBrokerAPI-Logo.png" alt="TKSBrokerAPI Logo">
+  <img src="/static/images/TKSBrokerAPI-Logo-neon.png" alt="TKSBrokerAPI Logo">
 </a>
 
 <a href="https://web.telegram.org/k/#@FuzzyMarketAnalytics"><i>Platform news is published in the Fuzzy Market Analytics Telegram channel.</i></a>
