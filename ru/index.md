@@ -113,6 +113,16 @@ alternate_ru: /ru/
       <a href="https://github.com/Fuzzy-Technologies/history_math">GitHub →</a>
     </div>
   </section>
+
+  <section class="project-card">
+    <span class="card-label">Обучение · Наука · Практика</span>
+    <h3>🎓 Академия</h3>
+    <p>Готовим авторские курсы по математике и инженерным дисциплинам, а также практические занятия по работе с инструментами Fuzzy Technologies.</p>
+    <div class="project-links">
+      <button type="button" class="button-neon" data-academy-notice="Академия скоро откроется!">В Академию →</button>
+      <a href="https://github.com/Fuzzy-Technologies/Academy">GitHub →</a>
+    </div>
+  </section>
 </div>
 
 ## Исследования и разработки

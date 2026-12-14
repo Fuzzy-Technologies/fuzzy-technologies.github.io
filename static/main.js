@@ -1,4 +1,7 @@
 (() => {
+  const academy = document.querySelector('[data-academy-notice]');
+  if (academy) academy.addEventListener('click', () => window.alert(academy.dataset.academyNotice));
+
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const targetSelectors = [
     '.article-preview-image',

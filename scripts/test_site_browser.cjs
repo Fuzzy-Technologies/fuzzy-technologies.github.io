@@ -115,12 +115,31 @@ const output = process.env.SITE_BROWSER_OUTPUT || '_browser-test-results';
     try {
       const { page } = shop;
       await page.goto(origin + prefix, { waitUntil: 'domcontentloaded' });
+      const academy = page.locator('[data-academy-notice]');
+      const github = academy.locator('..').getByRole('link', {name: /GitHub/});
+      assert.equal(await github.getAttribute('href'), 'https://github.com/Fuzzy-Technologies/Academy');
+      const home = page.url();
+      const alert = page.waitForEvent('dialog', {timeout: 5000});
+      const click = academy.click();
+      const dialog = await alert;
+      assert.equal(dialog.type(), 'alert');
+      assert.equal(dialog.message(), prefix === '/' ? 'The Academy is coming soon!' : 'Академия скоро откроется!');
+      await dialog.accept();
+      await click;
+      assert.equal(page.url(), home);
       await page.locator('.hero-actions a[href="' + prefix + 'store/"]').click();
       await page.locator('.store-card').first().waitFor();
       const catalog = await (await page.request.get(origin + '/store/catalog.v1.json')).json();
       const language = prefix === '/' ? 'en' : 'ru';
       const order = (a, b) => a.order - b.order;
-      const expected = catalog.items.filter(i => ['books', 'calendars'].includes(i.category)).sort(order)
+      const products = catalog.items.filter(i => ['books', 'calendars'].includes(i.category));
+      const active = products.filter(i => (i.sale_status ?? 'active') === 'active').sort(order);
+      assert.deepEqual(await page.locator('.store-card').evaluateAll(cards => cards.map(c => c.id)),
+        active.map(i => i.id));
+      for (const product of products.filter(i => i.sale_status === 'withdrawn')) {
+        assert.equal(await page.locator('[id="' + product.id + '"]').count(), 0);
+      }
+      const expected = active
         .flatMap(i => i.formats.filter(f => f.enabled).sort(order)
           .flatMap(f => f.links.filter(l => l.enabled).sort(order).map(l => [l.label[language], l.url])));
       assert.ok(expected.length);
