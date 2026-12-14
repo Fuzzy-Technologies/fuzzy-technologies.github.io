@@ -151,11 +151,47 @@ const output = process.env.SITE_BROWSER_OUTPUT || '_browser-test-results';
     } finally { await shop.context.close(); }
   }
 
+  for (const blocked of [false, true]) {
+    const { context, page, errors } = await setup({ blocked, width: blocked ? 320 : 1440, saved: blocked ? null : 'en' });
+    try {
+      await page.goto(origin + '/ru/', { waitUntil: 'domcontentloaded' });
+      const toggle = page.locator('.language-switch #theme');
+      const current = () => page.locator('html').getAttribute('data-theme');
+      assert.equal(await current(), 'dark');
+      assert.equal(await toggle.getAttribute('aria-label'), 'Светлая тема');
+      assert.equal(await toggle.innerText(), '☀');
+      await toggle.press('Enter');
+      assert.equal(await current(), 'light');
+      assert.equal(await toggle.getAttribute('aria-label'), 'Тёмная тема');
+      assert.equal(await page.evaluate(() => getComputedStyle(document.documentElement).colorScheme), 'light');
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+      if (!blocked) {
+        await page.locator('.hero-actions a[href="/ru/store/"]').click();
+        await page.locator('.store-card').first().waitFor();
+        assert.equal(await current(), 'light');
+        assert.equal(await page.locator('.store-heading h1').innerText(), 'Магазин');
+        await page.locator('.language-switch a[lang="en"]').click();
+        await page.locator('.store-card').first().waitFor();
+        assert.equal(await page.locator('.store-heading h1').innerText(), 'Shop');
+        assert.equal(await toggle.getAttribute('aria-label'), 'Dark theme');
+        assert.equal(await toggle.innerText(), '☾');
+        assert.equal(await current(), 'light');
+      }
+      await toggle.click();
+      assert.equal(await current(), 'dark');
+      await page.reload({ waitUntil: 'domcontentloaded' });
+      assert.equal(await current(), 'dark');
+      assert.deepEqual(errors, []);
+      results.push({ name: blocked ? 'theme-without-storage' : 'theme-across-locales', status: 'passed' });
+    } finally { await context.close(); }
+  }
+
   const noScript = await browser.newContext({ javaScriptEnabled: false });
   const page = await noScript.newPage();
   await page.goto(origin + '/articles/', { waitUntil: 'domcontentloaded' });
   assert.equal(await page.locator('html').getAttribute('lang'), 'en');
   assert.ok((await page.locator('.language-switch a[lang="ru"]').getAttribute('href')).includes('/ru/articles/'));
+  assert.equal(await page.locator('#theme').count(), 0);
   await noScript.close();
   results.push({ name: 'no-JavaScript-navigation', status: 'passed' });
 
