@@ -46,25 +46,6 @@ alternate_ru: /ru/
 ## Projects
 
 <div class="project-grid">
-  <section class="project-card featured">
-    <span class="card-label">Security · AI · Open Source</span>
-    <h3>🛡️ 1337 Security Workbench</h3>
-    <p>Open security workbench for pentesting, incident investigation and security automation, with an architecture designed for AI agents.</p>
-    <div class="project-links">
-      <a href="/1337/">Learn more →</a>
-      <a href="https://github.com/Fuzzy-Technologies/1337">GitHub →</a>
-    </div>
-  </section>
-
-  <section class="project-card">
-    <span class="card-label">Quant · Analytics · Trading</span>
-    <h3>📊 Fuzzy Market Analytics</h3>
-    <p>Quantitative market analytics and trading systems based on statistics, probability models, anomaly filtering, risk estimation, and fuzzy inference.</p>
-    <div class="project-links">
-      <a href="/FMA/">Learn more →</a>
-    </div>
-  </section>
-
   <section class="project-card">
     <span class="card-label">Python · API · Automation</span>
     <h3>⚙️ TKSBrokerAPI</h3>
@@ -72,16 +53,6 @@ alternate_ru: /ru/
     <div class="project-links">
       <a href="/TKSBrokerAPI-Overview/">Learn more →</a>
       <a href="https://github.com/Fuzzy-Technologies/TKSBrokerAPI">GitHub →</a>
-    </div>
-  </section>
-
-  <section class="project-card">
-    <span class="card-label">Python · Fuzzy Logic · Mathematics</span>
-    <h3>🧮 FuzzyRoutines</h3>
-    <p>Python library for fuzzy sets, linguistic scales, and Mamdani and Sugeno inference, with a dependency-free scalar core.</p>
-    <div class="project-links">
-      <a href="/FuzzyRoutines/">Learn more →</a>
-      <a href="https://github.com/Fuzzy-Technologies/FuzzyRoutines">GitHub →</a>
     </div>
   </section>
 
@@ -96,12 +67,41 @@ alternate_ru: /ru/
   </section>
 
   <section class="project-card">
+    <span class="card-label">Python · Fuzzy Logic · Mathematics</span>
+    <h3>🧮 FuzzyRoutines</h3>
+    <p>Python library for fuzzy sets, linguistic scales, and Mamdani and Sugeno inference, with a dependency-free scalar core.</p>
+    <div class="project-links">
+      <a href="/FuzzyRoutines/">Learn more →</a>
+      <a href="https://github.com/Fuzzy-Technologies/FuzzyRoutines">GitHub →</a>
+    </div>
+  </section>
+
+  <section class="project-card">
+    <span class="card-label">Quant · Analytics · Trading</span>
+    <h3>📊 Fuzzy Market Analytics</h3>
+    <p>Quantitative market analytics and trading systems based on statistics, probability models, anomaly filtering, risk estimation, and fuzzy inference.</p>
+    <div class="project-links">
+      <a href="/FMA/">Learn more →</a>
+    </div>
+  </section>
+
+  <section class="project-card">
     <span class="card-label">Cloud · VPN · Automation</span>
     <h3>☁️ F-Layer</h3>
     <p>Python cloud automation: deploy your VPN on Yandex Cloud with AmneziaWG and VLESS Reality, device profiles and QR codes.</p>
     <div class="project-links">
       <a href="/F-Layer/en/">Learn more →</a>
       <a href="https://github.com/Fuzzy-Technologies/F-Layer">GitHub →</a>
+    </div>
+  </section>
+
+  <section class="project-card featured">
+    <span class="card-label">Security · AI · Open Source</span>
+    <h3>🛡️ 1337 Security Workbench</h3>
+    <p>Open security workbench for pentesting, incident investigation and security automation, with an architecture designed for AI agents.</p>
+    <div class="project-links">
+      <a href="/1337/">Learn more →</a>
+      <a href="https://github.com/Fuzzy-Technologies/1337">GitHub →</a>
     </div>
   </section>
   <section class="project-card">
