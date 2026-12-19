@@ -46,25 +46,6 @@ alternate_ru: /ru/
 ## Проекты
 
 <div class="project-grid">
-  <section class="project-card featured">
-    <span class="card-label">Безопасность · ИИ · Открытый код</span>
-    <h3>🛡️ 1337 Security Workbench</h3>
-    <p>Открытое рабочее место для пентеста, расследования инцидентов и автоматизации ИБ. Архитектура рассчитана на ИИ-агентов.</p>
-    <div class="project-links">
-      <a href="/1337/ru/">Подробнее →</a>
-      <a href="https://github.com/Fuzzy-Technologies/1337">GitHub →</a>
-    </div>
-  </section>
-
-  <section class="project-card">
-    <span class="card-label">Количественный анализ · Торговля</span>
-    <h3>📊 Fuzzy Market Analytics</h3>
-    <p>Количественная рыночная аналитика и торговые системы: статистика, вероятностные модели, фильтрация аномалий, оценка риска и нечёткая логика.</p>
-    <div class="project-links">
-      <a href="/ru/FMA/">Подробнее →</a>
-    </div>
-  </section>
-
   <section class="project-card">
     <span class="card-label">Python · API · Автоматизация</span>
     <h3>⚙️ TKSBrokerAPI</h3>
@@ -72,16 +53,6 @@ alternate_ru: /ru/
     <div class="project-links">
       <a href="/ru/TKSBrokerAPI-Overview/">Подробнее →</a>
       <a href="https://github.com/Fuzzy-Technologies/TKSBrokerAPI">GitHub →</a>
-    </div>
-  </section>
-
-  <section class="project-card">
-    <span class="card-label">Python · Нечёткая логика · Математика</span>
-    <h3>🧮 FuzzyRoutines</h3>
-    <p>Библиотека на Python для нечётких множеств, лингвистических шкал и вывода Мамдани и Сугено. Скалярное ядро без обязательных зависимостей.</p>
-    <div class="project-links">
-      <a href="/FuzzyRoutines/ru/">Подробнее →</a>
-      <a href="https://github.com/Fuzzy-Technologies/FuzzyRoutines">GitHub →</a>
     </div>
   </section>
 
@@ -96,12 +67,41 @@ alternate_ru: /ru/
   </section>
 
   <section class="project-card">
+    <span class="card-label">Python · Нечёткая логика · Математика</span>
+    <h3>🧮 FuzzyRoutines</h3>
+    <p>Библиотека на Python для нечётких множеств, лингвистических шкал и вывода Мамдани и Сугено. Скалярное ядро без обязательных зависимостей.</p>
+    <div class="project-links">
+      <a href="/FuzzyRoutines/ru/">Подробнее →</a>
+      <a href="https://github.com/Fuzzy-Technologies/FuzzyRoutines">GitHub →</a>
+    </div>
+  </section>
+
+  <section class="project-card">
+    <span class="card-label">Количественный анализ · Торговля</span>
+    <h3>📊 Fuzzy Market Analytics</h3>
+    <p>Количественная рыночная аналитика и торговые системы: статистика, вероятностные модели, фильтрация аномалий, оценка риска и нечёткая логика.</p>
+    <div class="project-links">
+      <a href="/ru/FMA/">Подробнее →</a>
+    </div>
+  </section>
+
+  <section class="project-card">
     <span class="card-label">Облако · VPN · Автоматизация</span>
     <h3>☁️ F-Layer</h3>
     <p>Облачная автоматизация на Python: собственный VPN в Yandex Cloud с AmneziaWG и VLESS Reality, профилями устройств и QR-кодами.</p>
     <div class="project-links">
       <a href="/F-Layer/ru/">Подробнее →</a>
       <a href="https://github.com/Fuzzy-Technologies/F-Layer">GitHub →</a>
+    </div>
+  </section>
+
+  <section class="project-card featured">
+    <span class="card-label">Безопасность · ИИ · Открытый код</span>
+    <h3>🛡️ 1337 Security Workbench</h3>
+    <p>Открытое рабочее место для пентеста, расследования инцидентов и автоматизации ИБ. Архитектура рассчитана на ИИ-агентов.</p>
+    <div class="project-links">
+      <a href="/1337/ru/">Подробнее →</a>
+      <a href="https://github.com/Fuzzy-Technologies/1337">GitHub →</a>
     </div>
   </section>
   <section class="project-card">
@@ -127,7 +127,7 @@ alternate_ru: /ru/
   <section class="project-card">
     <span class="card-label">Инди-игры · Аркады · Стратегии</span>
     <h3>🎮 Игровая</h3>
-    <p>Разрабатываем браузерные игры и проверяем боевые механики, карточные системы и стратегический баланс в игровых прототипах.</p>
+    <p>Разрабатываем игры и проверяем боевые механики, карточные системы и стратегический баланс в игровых прототипах.</p>
     <div class="project-links">
       <button type="button" class="button-neon" data-games-notice="В разработке">Поиграть</button>{% comment %} Replace this placeholder with a link when the public games catalog is ready. {% endcomment %}
     </div>
