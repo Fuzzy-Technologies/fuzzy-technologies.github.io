@@ -127,7 +127,7 @@ alternate_ru: /ru/
   <section class="project-card">
     <span class="card-label">Indie games · Arcade · Strategy</span>
     <h3>🎮 Playroom</h3>
-    <p>We build browser games and use playable prototypes to test combat mechanics, card systems, and strategy balance.</p>
+    <p>We build games and use playable prototypes to test combat mechanics, card systems, and strategy balance.</p>
     <div class="project-links">
       <button type="button" class="button-neon" data-games-notice="In development">Play</button>{% comment %} Replace this placeholder with a link when the public games catalog is ready. {% endcomment %}
     </div>
