@@ -2,6 +2,9 @@
   const academy = document.querySelector('[data-academy-notice]');
   if (academy) academy.addEventListener('click', () => window.alert(academy.dataset.academyNotice));
 
+  const games = document.querySelector('[data-games-notice]');
+  if (games) games.addEventListener('click', () => window.alert(games.dataset.gamesNotice));
+
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const targetSelectors = [
     '.article-preview-image',
