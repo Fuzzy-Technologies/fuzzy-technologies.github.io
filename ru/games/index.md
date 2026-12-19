@@ -3,7 +3,7 @@ layout: default
 permalink: /ru/games/
 lang: ru
 title: Игровая Фазитеха | Fuzzy Technologies
-description: От томатной аркады до исторической стратегии: знакомьтесь с играми, которые мы делаем в Fuzzy Technologies.
+description: "От томатной аркады до исторической стратегии: знакомьтесь с играми, которые мы делаем в Fuzzy Technologies."
 keywords: Fuzzy Technologies, Tomato Blaster, Stickman Chronicles, One Nation Chronicles, Bankrupt
 alternate_en: /games/
 alternate_ru: /ru/games/

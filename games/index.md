@@ -3,7 +3,7 @@ layout: default
 permalink: /games/
 lang: en
 title: Fuzzy Technologies Playroom | Fuzzy Technologies
-description: From a tomato arcade to historical strategy: explore the games we’re building at Fuzzy Technologies.
+description: "From a tomato arcade to historical strategy: explore the games we’re building at Fuzzy Technologies."
 keywords: Fuzzy Technologies, Tomato Blaster, Stickman Chronicles, One Nation Chronicles, Bankrupt
 alternate_en: /games/
 alternate_ru: /ru/games/
