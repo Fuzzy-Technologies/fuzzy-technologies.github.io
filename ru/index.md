@@ -127,7 +127,7 @@ alternate_ru: /ru/
   <section class="project-card">
     <span class="card-label">Инди-игры · Аркады · Стратегии</span>
     <h3>🎮 Игровая</h3>
-    <p>Разрабатываем браузерные игры и проверяем боевые механики, карточные системы и стратегический баланс в игровых прототипах.</p>
+    <p>Разрабатываем игры и проверяем боевые механики, карточные системы и стратегический баланс в игровых прототипах.</p>
     <div class="project-links">
       <button type="button" class="button-neon" data-games-notice="В разработке">Поиграть</button>{% comment %} Replace this placeholder with a link when the public games catalog is ready. {% endcomment %}
     </div>
