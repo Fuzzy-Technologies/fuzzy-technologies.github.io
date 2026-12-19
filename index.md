@@ -129,7 +129,8 @@ alternate_ru: /ru/
     <h3>🎮 Fuzzy Technologies Playroom</h3>
     <p>From a tomato arcade to historical strategy: explore the games we’re building at Fuzzy Technologies.</p>
     <div class="project-links">
-      <a class="button-neon" href="/games/">Play →</a>
+      {% comment %} Replace this placeholder with a link when the public games catalog is ready. {% endcomment %}
+      <button type="button" class="button-neon" data-games-notice="In development">Play</button>
     </div>
   </section>
 </div>

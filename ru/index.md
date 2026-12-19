@@ -129,7 +129,8 @@ alternate_ru: /ru/
     <h3>🎮 Игровая Фазитеха</h3>
     <p>От томатной аркады до исторической стратегии: знакомьтесь с играми, которые мы делаем в Fuzzy Technologies.</p>
     <div class="project-links">
-      <a class="button-neon" href="/ru/games/">Поиграть →</a>
+      {% comment %} Replace this placeholder with a link when the public games catalog is ready. {% endcomment %}
+      <button type="button" class="button-neon" data-games-notice="В разработке">Поиграть</button>
     </div>
   </section>
 </div>
