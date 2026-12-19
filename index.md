@@ -126,8 +126,8 @@ alternate_ru: /ru/
 
   <section class="project-card">
     <span class="card-label">Indie games · Arcade · Strategy</span>
-    <h3>🎮 Fuzzy Technologies Playroom</h3>
-    <p>From a tomato arcade to historical strategy: explore the games we’re building at Fuzzy Technologies.</p>
+    <h3>🎮 Playroom</h3>
+    <p>We build browser games and use playable prototypes to test combat mechanics, card systems, and strategy balance.</p>
     <div class="project-links">
       {% comment %} Replace this placeholder with a link when the public games catalog is ready. {% endcomment %}
       <button type="button" class="button-neon" data-games-notice="In development">Play</button>
