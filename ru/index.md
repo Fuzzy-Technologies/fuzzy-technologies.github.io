@@ -123,6 +123,15 @@ alternate_ru: /ru/
       <a href="https://github.com/Fuzzy-Technologies/Academy">GitHub →</a>
     </div>
   </section>
+
+  <section class="project-card">
+    <span class="card-label">Инди-игры · Аркады · Стратегии</span>
+    <h3>🎮 Игровая Фазитеха</h3>
+    <p>От томатной аркады до исторической стратегии: знакомьтесь с играми, которые мы делаем в Fuzzy Technologies.</p>
+    <div class="project-links">
+      <a class="button-neon" href="/ru/games/">Поиграть →</a>
+    </div>
+  </section>
 </div>
 
 ## Исследования и разработки

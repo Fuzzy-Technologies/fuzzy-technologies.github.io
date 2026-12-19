@@ -123,6 +123,15 @@ alternate_ru: /ru/
       <a href="https://github.com/Fuzzy-Technologies/Academy">GitHub →</a>
     </div>
   </section>
+
+  <section class="project-card">
+    <span class="card-label">Indie games · Arcade · Strategy</span>
+    <h3>🎮 Fuzzy Technologies Playroom</h3>
+    <p>From a tomato arcade to historical strategy: explore the games we’re building at Fuzzy Technologies.</p>
+    <div class="project-links">
+      <a class="button-neon" href="/games/">Play →</a>
+    </div>
+  </section>
 </div>
 
 ## Research & engineering
