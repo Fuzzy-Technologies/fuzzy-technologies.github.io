@@ -1,0 +1,36 @@
+- slug: one-nation-chronicles
+  en:
+    title: "One Nation Chronicles"
+    description: "A love of history and mathematics shaped this strategy game. Start with a small riverside settlement, explore the map, and play action cards to guide your people through six eras."
+    alt: "Amira holding wheat above a riverside settlement, with two game cards"
+  ru:
+    title: "История одного народа"
+    description: "Мы любим историю и математику, и обе пригодились в этой игре. На берегу реки начинается история небольшого поселения: исследуйте карту, разыгрывайте карты действий и ведите свой народ через шесть эпох."
+    alt: "Амира с колосьями над поселением у реки и две игровые карты"
+- slug: bankrupt
+  en:
+    title: "Bankrupt! 12 Months to Freedom"
+    description: "We know firsthand that life can deal you an unexpected hand. So we’re making a card game about getting through twelve rough months without losing your sense of humor."
+    alt: "Mustachioed Arkady surrounded by cards in a retro comic"
+  ru:
+    title: "Банкрот! 12 месяцев до свободы"
+    description: "Мы не понаслышке знаем, что жизнь умеет подкидывать неожиданные карты. Поэтому делаем игру о том, как пережить двенадцать непростых месяцев и не растерять чувство юмора."
+    alt: "Усатый Аркадий и игровые карты на постере в стиле ретрокомикса"
+- slug: stickman-chronicles
+  en:
+    title: "Stickman Chronicles"
+    description: "A hand-drawn fighting game in the spirit of classic Flash games. Control the distance, string attacks into short combos, and fight your way from the shipyard to the rooftop."
+    alt: "Two hand-drawn fighters facing each other in an arena"
+  ru:
+    title: "Stickman Chronicles"
+    description: "Рисованный файтинг в духе старых Flash-игр. Держите дистанцию, связывайте удары в короткие серии и пробивайтесь от верфи до крыши."
+    alt: "Два рисованных бойца друг напротив друга на арене"
+- slug: tomato-blaster
+  en:
+    title: "Tomato Blaster"
+    description: "One of our developers’ sons came up with the idea for this colorful arcade game for young players. Things move fast on the farm: time your shot, toss a tomato, and earn stars."
+    alt: "A flying tomato and cartoon characters at a farm"
+  ru:
+    title: "Томатный переполох"
+    description: "Идею этой яркой аркады для маленьких игроков подсказал сын одного из разработчиков. На ферме всё в движении: поймай момент, запусти помидор и собери звёзды."
+    alt: "Летящий помидор и забавные персонажи на ферме"
