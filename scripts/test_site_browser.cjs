@@ -205,7 +205,9 @@ const output = process.env.SITE_BROWSER_OUTPUT || '_browser-test-results';
         await page.waitForURL(url => url.pathname === destination);
         assert.equal(await page.locator('html').getAttribute('lang'), lang);
         assert.equal(await page.locator('main h1').count(), 1);
-        assert.equal(await page.locator('main h1').innerText(), lang === 'ru' ? 'Игровая 🎮' : 'Playroom 🎮');
+        assert.equal((await page.locator('main h1').textContent()).trim().replace(/\s+/gu, ' '),
+          lang === 'ru' ? 'Игровая 🎮' : 'Playroom 🎮');
+        assert.equal(await page.locator('main h1 [aria-hidden="true"]').isVisible(), true);
         assert.equal(new URL(await page.locator('link[rel="canonical"]').getAttribute('href'), origin).pathname, destination);
         for (const [locale, route] of [['en', '/games/'], ['ru', '/ru/games/'], ['x-default', '/games/']]) {
           const href = await page.locator('link[hreflang="' + locale + '"]').getAttribute('href');
