@@ -3,14 +3,16 @@
 {% assign playroom_home_label = 'Fuzzy Technologies home' %}
 {% assign playroom_language_label = 'Language' %}
 {% assign playroom_badge = 'In development' %}
+{% assign playroom_demo = 'Demo' %}
 {% if playroom_locale == 'ru' %}
   {% assign playroom_home = '/ru/' %}
   {% assign playroom_home_label = 'Fuzzy Technologies: главная' %}
   {% assign playroom_language_label = 'Язык' %}
   {% assign playroom_badge = 'В разработке' %}
+  {% assign playroom_demo = 'Демо' %}
 {% endif %}
 <header class="site-header">
-  <h1 class="site-title"><a href="{{ page.url }}">{{ page.heading | escape }}</a></h1>
+  <h1 class="site-title"><a href="{{ page.url }}">{{ page.heading | escape }} <span aria-hidden="true">🎮</span></a></h1>
   <div class="site-actions">
     <nav class="language-switch" aria-label="{{ playroom_language_label }}">
       {% if playroom_locale == 'ru' %}
@@ -37,7 +39,16 @@
     <div class="product-art-link">
       <img class="fuzzy-avatar product-art" src="/static/images/games/{{ game.slug }}.webp" width="1280" height="720" alt="{{ game_copy.alt | escape }}" decoding="async"{% if forloop.index > 2 %} loading="lazy"{% endif %} />
     </div>
+    {% assign demo_url = game.demo_url | default: '' | strip %}
+    {% assign demo_scheme = demo_url | slice: 0, 8 %}
+    {% if demo_scheme == 'https://' and demo_url.size > 8 %}
+    <div class="playroom-card-meta">
+      <span class="card-label">{{ playroom_badge }}</span>
+      <a class="playroom-demo-link" href="{{ demo_url | escape }}" aria-label="{{ playroom_demo }}: {{ game_copy.title | escape }}">{{ playroom_demo }}</a>
+    </div>
+    {% else %}
     <span class="card-label">{{ playroom_badge }}</span>
+    {% endif %}
     <h3 id="{{ game.slug }}-title">{{ game_copy.title | escape }}</h3>
     <p>{{ game_copy.description | escape }}</p>
   </article>
