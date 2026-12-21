@@ -706,6 +706,16 @@ button.button-neon {
   text-transform: uppercase;
 }
 
+.playroom-card-meta {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+}
+
+.playroom-demo-link {
+  margin-inline-start: auto;
+}
+
 .quiet {
   color: var(--muted);
   font-size: 0.87rem;

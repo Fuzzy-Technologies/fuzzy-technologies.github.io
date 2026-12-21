@@ -205,7 +205,9 @@ const output = process.env.SITE_BROWSER_OUTPUT || '_browser-test-results';
         await page.waitForURL(url => url.pathname === destination);
         assert.equal(await page.locator('html').getAttribute('lang'), lang);
         assert.equal(await page.locator('main h1').count(), 1);
-        assert.equal(await page.locator('main h1').innerText(), lang === 'ru' ? 'Игровая' : 'Playroom');
+        assert.equal((await page.locator('main h1').textContent()).trim().replace(/\s+/gu, ' '),
+          lang === 'ru' ? 'Игровая 🎮' : 'Playroom 🎮');
+        assert.equal(await page.locator('main h1 [aria-hidden="true"]').isVisible(), true);
         assert.equal(new URL(await page.locator('link[rel="canonical"]').getAttribute('href'), origin).pathname, destination);
         for (const [locale, route] of [['en', '/games/'], ['ru', '/ru/games/'], ['x-default', '/games/']]) {
           const href = await page.locator('link[hreflang="' + locale + '"]').getAttribute('href');
@@ -216,7 +218,25 @@ const output = process.env.SITE_BROWSER_OUTPUT || '_browser-test-results';
         assert.deepEqual(await cards.locator('h3').allTextContents(), playroomTitles[lang]);
         assert.deepEqual(await cards.locator('.card-label').allTextContents(),
           Array(4).fill(lang === 'ru' ? 'В разработке' : 'In development'));
-        assert.equal(await cards.locator('a').count(), 0, 'No public game or repository links on the cards');
+        const expectedDemoUrls = [
+          "https://one-nation-chronicles.tim55667757.chatgpt.site/",
+          "https://bankrupt-demo.tim55667757.chatgpt.site/",
+          "https://stickman-chronicles-demo.tim55667757.chatgpt.site/",
+          "https://tomato-blaster-demo.tim55667757.chatgpt.site/"
+        ];
+        assert.deepEqual(await cards.locator('a').evaluateAll(anchors => anchors.map(a => a.getAttribute('href'))),
+          expectedDemoUrls, 'Each card must link only to its approved public demo');
+        for (const [index, card] of (await cards.all()).entries()) {
+          const label = lang === 'ru' ? 'Демо' : 'Demo';
+          const demo = card.getByRole('link', { name: label + ': ' + playroomTitles[lang][index], exact: true });
+          assert.equal(await demo.innerText(), label);
+          assert.equal(await demo.evaluate(link => {
+            const row = link.parentElement.getBoundingClientRect();
+            const status = link.previousElementSibling.getBoundingClientRect();
+            const box = link.getBoundingClientRect();
+            return box.left >= status.right && Math.abs(box.right - row.right) <= 1;
+          }), true, 'Demo link stays to the right of the status');
+        }
         const posters = cards.locator('img');
         assert.deepEqual(await posters.evaluateAll(images => images.map(image => image.getAttribute('src'))),
           playroomSlugs.map(slug => '/static/images/games/' + slug + '.webp'));
