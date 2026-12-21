@@ -129,7 +129,7 @@ alternate_ru: /ru/
     <h3>🎮 Игровая</h3>
     <p>Разрабатываем игры и проверяем боевые механики, карточные системы и стратегический баланс в игровых прототипах.</p>
     <div class="project-links">
-      <button type="button" class="button-neon" data-games-notice="В разработке">Поиграть</button>{% comment %} Replace this placeholder with a link when the public games catalog is ready. {% endcomment %}
+      <a class="button-neon" href="/ru/games/">Поиграть</a>
     </div>
   </section>
 </div>

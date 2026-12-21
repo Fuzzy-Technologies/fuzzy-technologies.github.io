@@ -129,7 +129,7 @@ alternate_ru: /ru/
     <h3>🎮 Playroom</h3>
     <p>We build games and use playable prototypes to test combat mechanics, card systems, and strategy balance.</p>
     <div class="project-links">
-      <button type="button" class="button-neon" data-games-notice="In development">Play</button>{% comment %} Replace this placeholder with a link when the public games catalog is ready. {% endcomment %}
+      <a class="button-neon" href="/games/">Play</a>
     </div>
   </section>
 </div>

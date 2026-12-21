@@ -186,6 +186,68 @@ const output = process.env.SITE_BROWSER_OUTPUT || '_browser-test-results';
     } finally { await context.close(); }
   }
 
+
+  // Follow each real homepage CTA, then switch the Playroom locale.
+  const playroomSlugs = ['one-nation-chronicles', 'bankrupt', 'stickman-chronicles', 'tomato-blaster'];
+  const playroomTitles = {
+    en: ['One Nation Chronicles', 'Bankrupt! 12 Months to Freedom', 'Stickman Chronicles', 'Tomato Blaster'],
+    ru: ['История одного народа', 'Банкрот! 12 месяцев до свободы', 'Stickman Chronicles', 'Томатный переполох']
+  };
+  for (const width of [1440, 320]) {
+    for (const lang of ['en', 'ru']) {
+      const session = await setup({ width, saved: lang });
+      const { page } = session;
+      try {
+        const prefix = lang === 'ru' ? '/ru/' : '/';
+        const destination = prefix + 'games/';
+        await page.goto(origin + prefix, { waitUntil: 'domcontentloaded' });
+        await page.getByRole('link', { name: lang === 'ru' ? 'Поиграть' : 'Play', exact: true }).click();
+        await page.waitForURL(url => url.pathname === destination);
+        assert.equal(await page.locator('html').getAttribute('lang'), lang);
+        assert.equal(await page.locator('main h1').count(), 1);
+        assert.equal(await page.locator('main h1').innerText(), lang === 'ru' ? 'Игровая' : 'Playroom');
+        assert.equal(new URL(await page.locator('link[rel="canonical"]').getAttribute('href'), origin).pathname, destination);
+        for (const [locale, route] of [['en', '/games/'], ['ru', '/ru/games/'], ['x-default', '/games/']]) {
+          const href = await page.locator('link[hreflang="' + locale + '"]').getAttribute('href');
+          assert.equal(new URL(href, origin).pathname, route);
+        }
+        const cards = page.locator('#playroom-games > .project-card.fma-product-card');
+        assert.equal(await cards.count(), 4);
+        assert.deepEqual(await cards.locator('h3').allTextContents(), playroomTitles[lang]);
+        assert.deepEqual(await cards.locator('.card-label').allTextContents(),
+          Array(4).fill(lang === 'ru' ? 'В разработке' : 'In development'));
+        assert.equal(await cards.locator('a').count(), 0, 'No public game or repository links on the cards');
+        const posters = cards.locator('img');
+        assert.deepEqual(await posters.evaluateAll(images => images.map(image => image.getAttribute('src'))),
+          playroomSlugs.map(slug => '/static/images/games/' + slug + '.webp'));
+        for (const poster of await posters.all()) {
+          await poster.scrollIntoViewIfNeeded();
+          assert.ok(await poster.getAttribute('alt'));
+          assert.ok(await poster.evaluate(async image => {
+            await image.decode();
+            return image.naturalWidth > 0;
+          }));
+        }
+        assert.equal(await page.locator('#playroom-games.fma-product-grid').evaluate(grid =>
+          getComputedStyle(grid).gridTemplateColumns.split(' ').length), width === 1440 ? 2 : 1);
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+        await page.locator('main').screenshot({ path: path.join(output, 'playroom-' + lang + '-' + width + '.png') });
+        await page.locator('#theme').click();
+        assert.equal(await page.locator('html').getAttribute('data-theme'), 'light');
+        const other = lang === 'ru' ? 'en' : 'ru';
+        await page.locator('.language-switch a[lang="' + other + '"]').click();
+        await page.waitForURL(url => url.pathname === (other === 'ru' ? '/ru/games/' : '/games/'));
+        assert.equal(await page.locator('html').getAttribute('lang'), other);
+        assert.equal(await page.locator('html').getAttribute('data-theme'), 'light');
+        await page.locator('#theme').click();
+        assert.equal(await page.locator('html').getAttribute('data-theme'), 'dark');
+        assert.equal(session.geoRequests.length, 0);
+        assert.deepEqual(session.errors, []);
+        results.push({ name: 'playroom-' + lang + '-' + width, status: 'passed' });
+      } finally { await session.context.close(); }
+    }
+  }
+
   const noScript = await browser.newContext({ javaScriptEnabled: false });
   const page = await noScript.newPage();
   await page.goto(origin + '/articles/', { waitUntil: 'domcontentloaded' });

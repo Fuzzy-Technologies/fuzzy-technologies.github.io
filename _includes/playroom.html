@@ -1,0 +1,46 @@
+{% assign playroom_locale = page.lang | default: 'en' %}
+{% assign playroom_home = '/' %}
+{% assign playroom_home_label = 'Fuzzy Technologies home' %}
+{% assign playroom_language_label = 'Language' %}
+{% assign playroom_badge = 'In development' %}
+{% if playroom_locale == 'ru' %}
+  {% assign playroom_home = '/ru/' %}
+  {% assign playroom_home_label = 'Fuzzy Technologies: главная' %}
+  {% assign playroom_language_label = 'Язык' %}
+  {% assign playroom_badge = 'В разработке' %}
+{% endif %}
+<header class="site-header">
+  <h1 class="site-title"><a href="{{ page.url }}">{{ page.heading | escape }}</a></h1>
+  <div class="site-actions">
+    <nav class="language-switch" aria-label="{{ playroom_language_label }}">
+      {% if playroom_locale == 'ru' %}
+      <a href="{{ page.alternate_en }}" lang="en">EN</a>
+      <span class="active" aria-current="page">RU</span>
+      {% else %}
+      <span class="active" aria-current="page">EN</span>
+      <a href="{{ page.alternate_ru }}" lang="ru">RU</a>
+      {% endif %}
+    </nav>
+    <a class="brand-button" href="{{ playroom_home }}" aria-label="{{ playroom_home_label }}">{% include brand-logo.html %}</a>
+  </div>
+</header>
+<p class="hero-lead">{{ page.intro | escape }}</p>
+{% if playroom_locale == 'ru' %}
+<h2>Наши игры</h2>
+{% else %}
+<h2>Our games</h2>
+{% endif %}
+<div id="playroom-games" class="fma-product-grid">
+  {% for game in site.data.playroom %}
+  {% assign game_copy = game[playroom_locale] %}
+  <article class="project-card fma-product-card" aria-labelledby="{{ game.slug }}-title">
+    <div class="product-art-link">
+      <img class="fuzzy-avatar product-art" src="/static/images/games/{{ game.slug }}.webp" width="1280" height="720" alt="{{ game_copy.alt | escape }}" decoding="async"{% if forloop.index > 2 %} loading="lazy"{% endif %} />
+    </div>
+    <span class="card-label">{{ playroom_badge }}</span>
+    <h3 id="{{ game.slug }}-title">{{ game_copy.title | escape }}</h3>
+    <p>{{ game_copy.description | escape }}</p>
+  </article>
+  {% endfor %}
+</div>
+{% include site-footer.html %}
