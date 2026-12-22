@@ -27,7 +27,7 @@ description: CLI и библиотека Python для REST API Т-Инвест�
 </a><br>
 <a href="https://web.telegram.org/k/#@FuzzyMarketAnalytics"><i>Новости платформы публикуются в Telegram-канале Fuzzy Market Analytics.</i></a><br><br>
 
-⚙️ **TKSBrokerAPI** — платформа с открытым исходным кодом для сбора биржевых данных и автоматизации торговли через REST API Т-Инвестиций. Версия 1.6.287 поддерживает Python 3.12 и 3.13 и работает как с брокерским счётом, так и с песочницей.
+⚙️ **TKSBrokerAPI** — платформа с открытым исходным кодом для сбора биржевых данных и автоматизации торговли через REST API Т-Инвестиций. Версия 2.0 поддерживает Python 3.14 и 3.15 и работает как с брокерским счётом, так и с песочницей.
 
 Она решает типичные задачи трейдеров, аналитиков и разработчиков: подключение к брокеру, запрос информации по портфелю, котировкам и операциям, отправка торговых команд — всё в одном инструменте.
 
@@ -36,21 +36,25 @@ TKSBrokerAPI легко встраивается в CI/CD, автоматизи�
 Все сигнальные и торговые сценарии [FMA](/ru/FMA/) также работают на базе платформы TKSBrokerAPI.
 
 
-### 📦 Как установить
+### 📦 Как установить TKSBrokerAPI 2.0
+
+Создайте отдельное окружение с Python 3.14 или 3.15. Если у вас есть скрипты для [1.6.287](https://github.com/Fuzzy-Technologies/TKSBrokerAPI/releases/tag/1.6.287), сначала изучите [руководство по переходу](/TKSBrokerAPI/docs/ru/migration.html).
 
 ```shell
-python -m pip install tksbrokerapi==1.6.287
+python -m pip install --only-binary=tksbrokerapi "tksbrokerapi==2.0.380"
+python -m tksbrokerapi --version
 ```
 
-Пакет опубликован в [PyPI 1.6.287](https://pypi.org/project/tksbrokerapi/1.6.287/). Команды для запуска в Docker приведены в [карточке релиза](https://github.com/Fuzzy-Technologies/TKSBrokerAPI/releases/tag/1.6.287).
+[Файлы на PyPI](https://pypi.org/project/tksbrokerapi/2.0.380/#files) · [Образ на Docker Hub](https://hub.docker.com/r/tim55667757/tksbrokerapi/tags?name=2.0.380) · [Релиз 2.0.380 на GitHub](https://github.com/Fuzzy-Technologies/TKSBrokerAPI/releases/tag/2.0.380)
 
-🇷🇺 📚 Документация на русском:
+Для запуска примеров скачайте и распакуйте [исходный код версии 2.0.380 (ZIP)](https://github.com/Fuzzy-Technologies/TKSBrokerAPI/archive/refs/tags/2.0.380.zip).
 
-- Код на GitHub: [TKSBrokerAPI](https://github.com/Fuzzy-Technologies/TKSBrokerAPI/tree/1.6.287)
-- Подробное описание и примеры: [README.md](https://github.com/Fuzzy-Technologies/TKSBrokerAPI/blob/1.6.287/README.md)
-- Документация на API: [TKSBrokerAPI module docs](/TKSBrokerAPI/docs/tksbrokerapi/TKSBrokerAPI.html)
-- Накопительные релиз-ноты: [CHANGELOG.md](https://github.com/Fuzzy-Technologies/TKSBrokerAPI/blob/1.6.287/CHANGELOG.md)
+### 📚 Документация
 
+- [Руководство пользователя](/TKSBrokerAPI/docs/ru/guide.html) · [Запуск демо с ИИ-агентом без токена](/TKSBrokerAPI/docs/ru/guide.html#быстрый-старт-с-ии-агентом)
+- [Справочник по Python API](/TKSBrokerAPI/ru/tksbrokerapi.html)
+- [История изменений](/TKSBrokerAPI/docs/ru/CHANGELOG.html)
+- [Исходный код на GitHub](https://github.com/Fuzzy-Technologies/TKSBrokerAPI)
 
 ### Зачем нужна платформа ⚙️ TKSBrokerAPI
 
@@ -98,7 +102,7 @@ python -m pip install tksbrokerapi==1.6.287
 
 1. **Из командной строки**  
 
-   Чтобы получить отчёт по портфелю в песочнице, задайте токен песочницы в переменной окружения `TKS_API_TOKEN`, а идентификатор виртуального счёта — в `TKS_ACCOUNT_ID`.
+   Чтобы получить отчёт по портфелю в песочнице, задайте токен песочницы в переменной окружения `TKS_SANDBOX_TOKEN`, а идентификатор виртуального счёта — в `TKS_ACCOUNT_ID`.
 
 <details>
   <summary>Запрос портфеля песочницы и фрагмент отчёта</summary>
@@ -144,7 +148,7 @@ if __name__ == "__main__":
 </code></pre>
 </details>
 
-> Больше примеров — [в каталоге релиза](https://github.com/Fuzzy-Technologies/TKSBrokerAPI/tree/1.6.287/docs/examples).
+> Пример без токена — [расчёт прибыли при частичной продаже акций](/TKSBrokerAPI/docs/portfolio-exits.html#пример-на-русском) на учебных данных.
 
 <hr/>
 

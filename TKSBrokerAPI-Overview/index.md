@@ -29,26 +29,31 @@ alternate_ru: /ru/TKSBrokerAPI-Overview/
 
 <a href="https://web.telegram.org/k/#@FuzzyMarketAnalytics"><i>Platform news is published in the Fuzzy Market Analytics Telegram channel.</i></a>
 
-⚙️ **TKSBrokerAPI** is an open-source Python platform for collecting market data and automating trading through the T-Invest REST API. Version 1.6.287 supports Python 3.12 and 3.13 and connects to both brokerage and sandbox accounts.
+⚙️ **TKSBrokerAPI** is an open-source Python platform for collecting market data and automating trading through the T-Invest REST API. Version 2.0 supports Python 3.14 and 3.15 and connects to both brokerage and sandbox accounts.
 
 It provides one interface for common tasks: connecting to the broker, reading portfolio and market data, retrieving operations, preparing reports and sending trading commands.
 
 TKSBrokerAPI can be used from the command line or imported as a Python module. It also serves as an infrastructure layer for some Fuzzy Market Analytics workflows.
 
-### 📦 Installation
+### 📦 Install TKSBrokerAPI 2.0
+
+Use a fresh Python 3.14 or 3.15 environment. If you have scripts for [1.6.287](https://github.com/Fuzzy-Technologies/TKSBrokerAPI/releases/tag/1.6.287), read the [migration guide](/TKSBrokerAPI/docs/migration.html) before switching.
 
 ```shell
-python -m pip install tksbrokerapi==1.6.287
+python -m pip install --only-binary=tksbrokerapi "tksbrokerapi==2.0.380"
+python -m tksbrokerapi --version
 ```
 
-[PyPI 1.6.287](https://pypi.org/project/tksbrokerapi/1.6.287/) provides the Python package. The [GitHub release](https://github.com/Fuzzy-Technologies/TKSBrokerAPI/releases/tag/1.6.287) includes the Docker commands.
+[PyPI files](https://pypi.org/project/tksbrokerapi/2.0.380/#files) · [Docker image](https://hub.docker.com/r/tim55667757/tksbrokerapi/tags?name=2.0.380) · [GitHub release 2.0.380](https://github.com/Fuzzy-Technologies/TKSBrokerAPI/releases/tag/2.0.380)
+
+To run the examples, download and unpack the [2.0.380 source archive (ZIP)](https://github.com/Fuzzy-Technologies/TKSBrokerAPI/archive/refs/tags/2.0.380.zip).
 
 ### 📚 Documentation
 
-- [Source code on GitHub](https://github.com/Fuzzy-Technologies/TKSBrokerAPI/tree/1.6.287)
-- [README and examples](https://github.com/Fuzzy-Technologies/TKSBrokerAPI/blob/1.6.287/README_EN.md)
-- [Generated API documentation](/TKSBrokerAPI/docs/tksbrokerapi/TKSBrokerAPI.html)
-- [CHANGELOG](https://github.com/Fuzzy-Technologies/TKSBrokerAPI/blob/1.6.287/CHANGELOG_EN.md)
+- [User guide](/TKSBrokerAPI/docs/guide.html) · [Try the offline demo with your AI agent](/TKSBrokerAPI/docs/guide.html#ai-agent-quickstart)
+- [Python API reference](/TKSBrokerAPI/tksbrokerapi.html)
+- [Release notes](/TKSBrokerAPI/CHANGELOG.html)
+- [Source code on GitHub](https://github.com/Fuzzy-Technologies/TKSBrokerAPI)
 
 ### Why TKSBrokerAPI exists
 
@@ -91,7 +96,7 @@ The platform supports two main modes.
 
 #### 1. Command line
 
-For a sandbox portfolio report, set `TKS_API_TOKEN` to your sandbox token and `TKS_ACCOUNT_ID` to the sandbox account ID.
+For a sandbox portfolio report, set `TKS_SANDBOX_TOKEN` to your sandbox token and `TKS_ACCOUNT_ID` to the sandbox account ID.
 
 ```shell
 tksbrokerapi --sandbox --overview
@@ -121,6 +126,6 @@ if __name__ == "__main__":
     trader.Run(["SBER", "GAZP"])
 ```
 
-More examples are available in the [examples directory](https://github.com/Fuzzy-Technologies/TKSBrokerAPI/tree/1.6.287/docs/examples).
+For an example without a token, [estimate the profit on a partial sale](/TKSBrokerAPI/docs/portfolio-exits.html) using the sample portfolio.
 
 {% include site-footer.html %}
