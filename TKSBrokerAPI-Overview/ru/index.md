@@ -41,13 +41,13 @@ TKSBrokerAPI легко встраивается в CI/CD, автоматизи�
 Создайте отдельное окружение с Python 3.14 или 3.15. Если у вас есть скрипты для [1.6.287](https://github.com/Fuzzy-Technologies/TKSBrokerAPI/releases/tag/1.6.287), сначала изучите [руководство по переходу](/TKSBrokerAPI/docs/ru/migration.html).
 
 ```shell
-python -m pip install --only-binary=tksbrokerapi "tksbrokerapi>=2.0,<2.1"
+python -m pip install --only-binary=tksbrokerapi "tksbrokerapi==2.0.380"
 python -m tksbrokerapi --version
 ```
 
-[Файлы на PyPI](https://pypi.org/project/tksbrokerapi/#files) · [Теги на Docker Hub](https://hub.docker.com/r/tim55667757/tksbrokerapi/tags) · [Релизы на GitHub](https://github.com/Fuzzy-Technologies/TKSBrokerAPI/releases)
+[Файлы на PyPI](https://pypi.org/project/tksbrokerapi/2.0.380/#files) · [Образ на Docker Hub](https://hub.docker.com/r/tim55667757/tksbrokerapi/tags?name=2.0.380) · [Релиз 2.0.380 на GitHub](https://github.com/Fuzzy-Technologies/TKSBrokerAPI/releases/tag/2.0.380)
 
-Чтобы примеры соответствовали установленной версии, выберите на GitHub релиз с тем же номером и скачайте **Source code (zip)**.
+Для запуска примеров скачайте и распакуйте [исходный код версии 2.0.380 (ZIP)](https://github.com/Fuzzy-Technologies/TKSBrokerAPI/archive/refs/tags/2.0.380.zip).
 
 ### 📚 Документация
 

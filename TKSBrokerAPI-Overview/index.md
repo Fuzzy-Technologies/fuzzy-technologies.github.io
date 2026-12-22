@@ -40,13 +40,13 @@ TKSBrokerAPI can be used from the command line or imported as a Python module. I
 Use a fresh Python 3.14 or 3.15 environment. If you have scripts for [1.6.287](https://github.com/Fuzzy-Technologies/TKSBrokerAPI/releases/tag/1.6.287), read the [migration guide](/TKSBrokerAPI/docs/migration.html) before switching.
 
 ```shell
-python -m pip install --only-binary=tksbrokerapi "tksbrokerapi>=2.0,<2.1"
+python -m pip install --only-binary=tksbrokerapi "tksbrokerapi==2.0.380"
 python -m tksbrokerapi --version
 ```
 
-[PyPI files](https://pypi.org/project/tksbrokerapi/#files) · [Docker Hub tags](https://hub.docker.com/r/tim55667757/tksbrokerapi/tags) · [GitHub releases](https://github.com/Fuzzy-Technologies/TKSBrokerAPI/releases)
+[PyPI files](https://pypi.org/project/tksbrokerapi/2.0.380/#files) · [Docker image](https://hub.docker.com/r/tim55667757/tksbrokerapi/tags?name=2.0.380) · [GitHub release 2.0.380](https://github.com/Fuzzy-Technologies/TKSBrokerAPI/releases/tag/2.0.380)
 
-For matching examples, download **Source code (zip)** from the GitHub release whose tag matches the installed version.
+To run the examples, download and unpack the [2.0.380 source archive (ZIP)](https://github.com/Fuzzy-Technologies/TKSBrokerAPI/archive/refs/tags/2.0.380.zip).
 
 ### 📚 Documentation
 
