@@ -35,25 +35,36 @@ It provides one interface for common tasks: connecting to the broker, reading po
 
 TKSBrokerAPI can be used from the command line or imported as a Python module. It also serves as an infrastructure layer for some Fuzzy Market Analytics workflows.
 
-### 📦 Install TKSBrokerAPI 2.0
+### 📦 Stable release
 
-Use a fresh Python 3.14 or 3.15 environment. If you have scripts for [1.6.287](https://github.com/Fuzzy-Technologies/TKSBrokerAPI/releases/tag/1.6.287), read the [migration guide](/TKSBrokerAPI/docs/migration.html) before switching.
+Choose the stable release from `master` for regular use. Install it in a fresh Python 3.14 or 3.15 environment. If you have scripts for [1.6.287](https://github.com/Fuzzy-Technologies/TKSBrokerAPI/releases/tag/1.6.287), read the [migration guide](/TKSBrokerAPI/docs/migration.html) before switching.
 
 ```shell
-python -m pip install --only-binary=tksbrokerapi "tksbrokerapi==2.0.380"
+python -m pip install --only-binary=tksbrokerapi "tksbrokerapi==2.0.391"
 python -m tksbrokerapi --version
 ```
 
-[PyPI files](https://pypi.org/project/tksbrokerapi/2.0.380/#files) · [Docker image](https://hub.docker.com/r/tim55667757/tksbrokerapi/tags?name=2.0.380) · [GitHub release 2.0.380](https://github.com/Fuzzy-Technologies/TKSBrokerAPI/releases/tag/2.0.380)
+[PyPI files](https://pypi.org/project/tksbrokerapi/2.0.391/#files) · [Docker image](https://hub.docker.com/r/tim55667757/tksbrokerapi/tags?name=2.0.391) · [GitHub release 2.0.391](https://github.com/Fuzzy-Technologies/TKSBrokerAPI/releases/tag/2.0.391)
 
-To run the examples, download and unpack the [2.0.380 source archive (ZIP)](https://github.com/Fuzzy-Technologies/TKSBrokerAPI/archive/refs/tags/2.0.380.zip).
+To run the examples, download and unpack the [2.0.391 source archive (ZIP)](https://github.com/Fuzzy-Technologies/TKSBrokerAPI/archive/refs/tags/2.0.391.zip).
 
 ### 📚 Documentation
 
-- [User guide](/TKSBrokerAPI/docs/guide.html) · [Try the offline demo with your AI agent](/TKSBrokerAPI/docs/guide.html#ai-agent-quickstart)
+- [User guide](/TKSBrokerAPI/docs/guide.html) · [AI agent quickstart](/TKSBrokerAPI/docs/guide.html#ai-agent-quickstart)
 - [Python API reference](/TKSBrokerAPI/tksbrokerapi.html)
 - [Release notes](/TKSBrokerAPI/CHANGELOG.html)
 - [Source code on GitHub](https://github.com/Fuzzy-Technologies/TKSBrokerAPI)
+
+### Development build
+
+The experimental build from `develop` is for testing changes ahead of the next stable release. Install this exact version in a separate Python 3.14 or 3.15 environment.
+
+```shell
+python -m pip install --only-binary=tksbrokerapi "tksbrokerapi==2.0.dev390"
+python -m tksbrokerapi --version
+```
+
+[PyPI files for 2.0.dev390](https://pypi.org/project/tksbrokerapi/2.0.dev390/#files) · [Versioned Docker image](https://hub.docker.com/r/tim55667757/tksbrokerapi/tags?name=2.0.dev390)
 
 ### Why TKSBrokerAPI exists
 
@@ -106,24 +117,22 @@ The command can produce a Markdown portfolio report with positions, orders, port
 
 #### 2. Python module
 
-This scenario uses the sandbox token from the environment and prints the ticker, instrument name and lot size.
+This example uses `TKS_SANDBOX_TOKEN` and prints the ticker with its trading class, the instrument name and the lot size.
 
 ```python
 from tksbrokerapi.TKSBrokerAPI import TinkoffBrokerServer
 
 
-class TradeScenario(TinkoffBrokerServer):
+class InstrumentLookup(TinkoffBrokerServer):
     def Run(self, tickers):
         for ticker in tickers:
-            self.ticker = ticker
-            instrument = self.SearchByTicker()
-            if instrument:
-                print(instrument["ticker"], instrument["name"], instrument["lot"])
+            instrument = self.ResolveInstrument(ticker=ticker)
+            print(ticker, instrument["name"], instrument["lot"])
 
 
 if __name__ == "__main__":
-    trader = TradeScenario(token=None, sandbox=True)
-    trader.Run(["SBER", "GAZP"])
+    lookup = InstrumentLookup(token=None, sandbox=True)
+    lookup.Run(["SBER:TQBR", "GAZP:TQBR"])
 ```
 
 For an example without a token, [estimate the profit on a partial sale](/TKSBrokerAPI/docs/portfolio-exits.html) using the sample portfolio.

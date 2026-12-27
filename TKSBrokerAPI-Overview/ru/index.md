@@ -36,25 +36,36 @@ TKSBrokerAPI легко встраивается в CI/CD, автоматизи�
 Все сигнальные и торговые сценарии [FMA](/ru/FMA/) также работают на базе платформы TKSBrokerAPI.
 
 
-### 📦 Как установить TKSBrokerAPI 2.0
+### 📦 Стабильный релиз
 
-Создайте отдельное окружение с Python 3.14 или 3.15. Если у вас есть скрипты для [1.6.287](https://github.com/Fuzzy-Technologies/TKSBrokerAPI/releases/tag/1.6.287), сначала изучите [руководство по переходу](/TKSBrokerAPI/docs/ru/migration.html).
+Для повседневной работы используйте стабильный релиз из `master`. Установите его в новом окружении Python 3.14 или 3.15. Если у вас есть скрипты для [1.6.287](https://github.com/Fuzzy-Technologies/TKSBrokerAPI/releases/tag/1.6.287), сначала изучите [руководство по переходу](/TKSBrokerAPI/docs/ru/migration.html).
 
 ```shell
-python -m pip install --only-binary=tksbrokerapi "tksbrokerapi==2.0.380"
+python -m pip install --only-binary=tksbrokerapi "tksbrokerapi==2.0.391"
 python -m tksbrokerapi --version
 ```
 
-[Файлы на PyPI](https://pypi.org/project/tksbrokerapi/2.0.380/#files) · [Образ на Docker Hub](https://hub.docker.com/r/tim55667757/tksbrokerapi/tags?name=2.0.380) · [Релиз 2.0.380 на GitHub](https://github.com/Fuzzy-Technologies/TKSBrokerAPI/releases/tag/2.0.380)
+[Файлы на PyPI](https://pypi.org/project/tksbrokerapi/2.0.391/#files) · [Образ на Docker Hub](https://hub.docker.com/r/tim55667757/tksbrokerapi/tags?name=2.0.391) · [Релиз 2.0.391 на GitHub](https://github.com/Fuzzy-Technologies/TKSBrokerAPI/releases/tag/2.0.391)
 
-Для запуска примеров скачайте и распакуйте [исходный код версии 2.0.380 (ZIP)](https://github.com/Fuzzy-Technologies/TKSBrokerAPI/archive/refs/tags/2.0.380.zip).
+Для запуска примеров скачайте и распакуйте [исходный код версии 2.0.391 (ZIP)](https://github.com/Fuzzy-Technologies/TKSBrokerAPI/archive/refs/tags/2.0.391.zip).
 
 ### 📚 Документация
 
-- [Руководство пользователя](/TKSBrokerAPI/docs/ru/guide.html) · [Запуск демо с ИИ-агентом без токена](/TKSBrokerAPI/docs/ru/guide.html#быстрый-старт-с-ии-агентом)
+- [Руководство пользователя](/TKSBrokerAPI/docs/ru/guide.html) · [Быстрый старт с ИИ-агентом](/TKSBrokerAPI/docs/ru/guide.html#быстрый-старт-с-ии-агентом)
 - [Справочник по Python API](/TKSBrokerAPI/ru/tksbrokerapi.html)
 - [История изменений](/TKSBrokerAPI/docs/ru/CHANGELOG.html)
 - [Исходный код на GitHub](https://github.com/Fuzzy-Technologies/TKSBrokerAPI)
+
+### Сборка для разработчиков
+
+Экспериментальная сборка из `develop` предназначена для проверки изменений перед следующим стабильным релизом. Установите указанную версию в отдельном окружении Python 3.14 или 3.15.
+
+```shell
+python -m pip install --only-binary=tksbrokerapi "tksbrokerapi==2.0.dev390"
+python -m tksbrokerapi --version
+```
+
+[Файлы версии 2.0.dev390 на PyPI](https://pypi.org/project/tksbrokerapi/2.0.dev390/#files) · [Образ с тегом версии на Docker Hub](https://hub.docker.com/r/tim55667757/tksbrokerapi/tags?name=2.0.dev390)
 
 ### Зачем нужна платформа ⚙️ TKSBrokerAPI
 
@@ -124,27 +135,25 @@ $ tksbrokerapi --sandbox --overview
 
 2. **Как Python-модуль**  
 
-   Сценарий берёт токен песочницы из переменной окружения и выводит тикер, название инструмента и размер лота.
+   Пример использует `TKS_SANDBOX_TOKEN` и выводит тикер с кодом режима торгов, название инструмента и размер лота.
 
 <details>
-  <summary>Пример структуры собственного трейдерского алгоритма</summary>
+  <summary>Поиск инструментов по тикеру и режиму торгов</summary>
 
   <pre><code class="language-python">
 from tksbrokerapi.TKSBrokerAPI import TinkoffBrokerServer
 
 
-class TradeScenario(TinkoffBrokerServer):
+class InstrumentLookup(TinkoffBrokerServer):
     def Run(self, tickers):
         for ticker in tickers:
-            self.ticker = ticker
-            instrument = self.SearchByTicker()
-            if instrument:
-                print(instrument["ticker"], instrument["name"], instrument["lot"])
+            instrument = self.ResolveInstrument(ticker=ticker)
+            print(ticker, instrument["name"], instrument["lot"])
 
 
 if __name__ == "__main__":
-    trader = TradeScenario(token=None, sandbox=True)
-    trader.Run(["SBER", "GAZP"])
+    lookup = InstrumentLookup(token=None, sandbox=True)
+    lookup.Run(["SBER:TQBR", "GAZP:TQBR"])
 </code></pre>
 </details>
 
