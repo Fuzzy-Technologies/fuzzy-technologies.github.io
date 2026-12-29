@@ -69,7 +69,7 @@ alternate_ru: /ru/
   <section class="project-card">
     <span class="card-label">Python · Нечёткая логика · Математика</span>
     <h3>🧮 FuzzyRoutines</h3>
-    <p>Библиотека на Python для нечётких множеств, лингвистических шкал и вывода Мамдани и Сугено. Скалярное ядро без обязательных зависимостей.</p>
+    <p>Нечёткие множества, лингвистические шкалы и вывод Мамдани и Сугено. Скалярное ядро без обязательных зависимостей. Стабильный выпуск 2.2.339 поддерживает CPython 3.13–3.14.</p>
     <div class="project-links">
       <a href="/FuzzyRoutines/ru/">Подробнее →</a>
       <a href="https://github.com/Fuzzy-Technologies/FuzzyRoutines">GitHub →</a>
