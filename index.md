@@ -69,7 +69,7 @@ alternate_ru: /ru/
   <section class="project-card">
     <span class="card-label">Python · Fuzzy Logic · Mathematics</span>
     <h3>🧮 FuzzyRoutines</h3>
-    <p>Python library for fuzzy sets, linguistic scales, and Mamdani and Sugeno inference, with a dependency-free scalar core.</p>
+    <p>Fuzzy sets, linguistic scales, and Mamdani and Sugeno inference with a dependency-free scalar core. Stable release 2.2.339 supports CPython 3.13–3.14.</p>
     <div class="project-links">
       <a href="/FuzzyRoutines/">Learn more →</a>
       <a href="https://github.com/Fuzzy-Technologies/FuzzyRoutines">GitHub →</a>

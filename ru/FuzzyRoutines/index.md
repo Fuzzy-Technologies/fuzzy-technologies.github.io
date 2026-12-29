@@ -2,8 +2,8 @@
 layout: default
 lang: ru
 title: FuzzyRoutines — нечёткие вычисления на Python
-description: FuzzyRoutines — открытая Python-библиотека для функций принадлежности, нечётких множеств и шкал, дефаззификации и операторов нечёткой логики.
-keywords: FuzzyRoutines, Python, нечёткая логика, нечёткие множества, функции принадлежности, нечёткие шкалы, дефаззификация, научные вычисления, открытый код
+description: FuzzyRoutines — открытая Python-библиотека для нечётких множеств, лингвистических шкал, дефаззификации и вывода Мамдани и Сугено.
+keywords: FuzzyRoutines, Python, нечёткая логика, нечёткие множества, функции принадлежности, лингвистические шкалы, дефаззификация, Мамдани, Сугено, открытый код
 permalink: /ru/FuzzyRoutines/
 alternate_en: /FuzzyRoutines/
 alternate_ru: /ru/FuzzyRoutines/
@@ -25,10 +25,10 @@ alternate_ru: /ru/FuzzyRoutines/
 <section>
   <p class="eyebrow">Открытый код · Python · Нечёткая математика</p>
   <p class="hero-lead"><strong>FuzzyRoutines</strong> — компактная Python-библиотека для явных и проверяемых нечётких вычислений.</p>
-  <p>Она предоставляет математические компоненты для функций принадлежности, нечётких множеств, лингвистических шкал, дефаззификации и основных операторов нечёткой логики. Проект рассчитан на исследования, обучение, экспертные системы и инженерные прототипы, в которых ход вычислений должен оставаться понятным.</p>
+  <p>Функции принадлежности, нечёткие множества, лингвистические шкалы и вывод Мамдани и Сугено подходят для исследований, обучения, экспертных систем и инженерных прототипов.</p>
   <div class="hero-actions">
     <a class="button-neon" href="https://github.com/Fuzzy-Technologies/FuzzyRoutines">GitHub</a>
-    <a class="button-neon" href="https://pypi.org/project/fuzzyroutines/">PyPI</a>
+    <a class="button-neon" href="https://pypi.org/project/fuzzyroutines/2.2.339/">PyPI</a>
   </div>
 </section>
 
@@ -48,17 +48,17 @@ alternate_ru: /ru/FuzzyRoutines/
     <p>Можно создавать упорядоченные нечёткие шкалы или использовать готовую универсальную шкалу Min–Low–Med–High–Max для интерпретации нормированных значений.</p>
   </section>
   <section class="direction-card">
-    <h3>Операторы нечёткой логики</h3>
-    <p>Нечёткие NOT, AND/OR, T-нормы, S-конормы и функции композиции для наборов из нескольких нечётких значений.</p>
+    <h3>Нечёткий вывод по правилам</h3>
+    <p>С помощью нечётких операторов можно составлять правила для вывода Мамдани или Сугено и проверять степень срабатывания каждого правила.</p>
   </section>
 </div>
 
 ## Установка и первый пример
 
-Установка опубликованного пакета из PyPI:
+Установите стабильный выпуск из PyPI.
 
 ```bash
-python -m pip install fuzzyroutines==2.0.0
+python -m pip install fuzzyroutines==2.2.339
 ```
 
 Создайте небольшую лингвистическую шкалу и классифицируйте температуру:
@@ -76,25 +76,24 @@ result = scale.Fuzzify(24)
 print(result.selectedTerms[0].name)  # Comfort
 ```
 
-Для работы с текущей версией репозитория:
+Чтобы посмотреть примеры из репозитория, клонируйте исходники выпуска.
 
 ```bash
-git clone https://github.com/Fuzzy-Technologies/FuzzyRoutines.git
-cd FuzzyRoutines
-python -m pip install .
+git clone --branch v2.2.339 --single-branch https://github.com/Fuzzy-Technologies/FuzzyRoutines.git
 ```
 
 ## Состояние проекта
 
-FuzzyRoutines распространяется под лицензией Apache-2.0. Стабильная версия в PyPI — `2.0.0`; поддерживаются CPython 3.13 и 3.14, обязательных зависимостей нет. Современный скалярный API позволяет явно задавать области определения и неизменяемые параметры вычислений, а также проверять результаты. Для существующих приложений сохранены совместимые исторические импорты.
+Стабильный выпуск FuzzyRoutines `2.2.339` поддерживает CPython 3.13 и 3.14. Пакет распространяется под лицензией Apache-2.0 и устанавливается без внешних зависимостей. Существующие скалярные вызовы и исторические импорты сохраняют совместимость.
 
-Численные объекты библиотеки намеренно остаются читаемыми: функции показывают свои параметры, нечёткие множества — интервалы носителя, а шкалы — лингвистические уровни. Это полезно в задачах, где результат требуется проверить, а не получить из непрозрачной модели.
+В серии 2.2 появились переносимые проекты в JSON и YAML, несколько именованных выходов, аудит правил с поиском контрпримеров на выборке и необязательные пакетные вычисления NumPy для поддерживаемых моделей Сугено. Из командной строки можно запускать проекты и сохранять графики правил в SVG.
 
 ## Ссылки проекта
 
 - [Исходный код и примеры использования](https://github.com/Fuzzy-Technologies/FuzzyRoutines)
-- [Пакет в PyPI](https://pypi.org/project/fuzzyroutines/)
-- [Документация](/FuzzyRoutines/api/latest/ru/)
+- [Заметки к выпуску FuzzyRoutines 2.2.339](https://github.com/Fuzzy-Technologies/FuzzyRoutines/releases/tag/v2.2.339)
+- [FuzzyRoutines 2.2.339 в PyPI](https://pypi.org/project/fuzzyroutines/2.2.339/)
+- [Документация и справочник API](/FuzzyRoutines/api/latest/ru/)
 - [Тесты](https://github.com/Fuzzy-Technologies/FuzzyRoutines/tree/master/tests)
 - [Лицензия Apache-2.0](https://github.com/Fuzzy-Technologies/FuzzyRoutines/blob/master/LICENSE)
 
