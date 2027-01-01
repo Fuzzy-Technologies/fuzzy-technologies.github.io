@@ -38,3 +38,12 @@
     title: "Томатный переполох"
     description: "Идею этой яркой аркады для маленьких игроков подсказал сын одного из разработчиков. На ферме всё в движении: поймай момент, запусти помидор и собери звёзды."
     alt: "Летящий помидор и забавные персонажи на ферме"
+- slug: torquasar
+  en:
+    title: "TORQUASAR"
+    description: "Fast-paced space duels on an arena that wraps around at the edges. Choose your ship, manage its energy, and outmaneuver your opponent."
+    alt: "TORQUASAR title next to a metallic spaceship above a planet"
+  ru:
+    title: "Торквазар"
+    description: "Динамичные космические дуэли на арене, где выход за один край ведёт к противоположному. Выберите корабль, управляйте его энергией и переиграйте соперника манёврами."
+    alt: "Логотип TORQUASAR и металлический космический корабль над планетой"
