@@ -188,10 +188,10 @@ const output = process.env.SITE_BROWSER_OUTPUT || '_browser-test-results';
 
 
   // Follow each real homepage CTA, then switch the Playroom locale.
-  const playroomSlugs = ['one-nation-chronicles', 'bankrupt', 'stickman-chronicles', 'tomato-blaster'];
+  const playroomSlugs = ['one-nation-chronicles', 'bankrupt', 'stickman-chronicles', 'tomato-blaster', 'torquasar'];
   const playroomTitles = {
-    en: ['One Nation Chronicles', 'Bankrupt! 12 Months to Freedom', 'Stickman Chronicles', 'Tomato Blaster'],
-    ru: ['История одного народа', 'Банкрот! 12 месяцев до свободы', 'Stickman Chronicles', 'Томатный переполох']
+    en: ['One Nation Chronicles', 'Bankrupt! 12 Months to Freedom', 'Stickman Chronicles', 'Tomato Blaster', 'TORQUASAR'],
+    ru: ['История одного народа', 'Банкрот! 12 месяцев до свободы', 'Stickman Chronicles', 'Томатный переполох', 'Торквазар']
   };
   for (const width of [1440, 320]) {
     for (const lang of ['en', 'ru']) {
@@ -214,10 +214,10 @@ const output = process.env.SITE_BROWSER_OUTPUT || '_browser-test-results';
           assert.equal(new URL(href, origin).pathname, route);
         }
         const cards = page.locator('#playroom-games > .project-card.fma-product-card');
-        assert.equal(await cards.count(), 4);
+        assert.equal(await cards.count(), playroomSlugs.length);
         assert.deepEqual(await cards.locator('h3').allTextContents(), playroomTitles[lang]);
         assert.deepEqual(await cards.locator('.card-label').allTextContents(),
-          Array(4).fill(lang === 'ru' ? 'В разработке' : 'In development'));
+          Array(playroomSlugs.length).fill(lang === 'ru' ? 'В разработке' : 'In development'));
         const expectedDemoUrls = [
           "https://one-nation-chronicles.tim55667757.chatgpt.site/",
           "https://bankrupt-demo.tim55667757.chatgpt.site/",
@@ -227,6 +227,10 @@ const output = process.env.SITE_BROWSER_OUTPUT || '_browser-test-results';
         assert.deepEqual(await cards.locator('a').evaluateAll(anchors => anchors.map(a => a.getAttribute('href'))),
           expectedDemoUrls, 'Each card must link only to its approved public demo');
         for (const [index, card] of (await cards.all()).entries()) {
+          if (index >= expectedDemoUrls.length) {
+            assert.equal(await card.locator('a, button').count(), 0, 'TORQUASAR must not link to a demo yet');
+            continue;
+          }
           const label = lang === 'ru' ? 'Демо' : 'Demo';
           const demo = card.getByRole('link', { name: label + ': ' + playroomTitles[lang][index], exact: true });
           assert.equal(await demo.innerText(), label);
